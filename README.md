@@ -7,7 +7,7 @@
 
 <p align="center"><b>A little more Markdown. A little more taste.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/tasty-text/">Homepage</a> · <a href="https://songhaifan.github.io/tasty-text/docs/">Documentation</a> · <a href="#use-with-react-and-standard-mdx">Use with React</a> · <a href="#playground-and-local-development">Local Playground</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center"><a href="https://github.com/SonghaiFan/tasty-text">GitHub</a> · <a href="https://songhaifan.github.io/tasty-text/">Homepage</a> · <a href="https://songhaifan.github.io/tasty-text/docs/">Documentation</a> · <a href="#use-with-react-and-standard-mdx">Use with React</a> · <a href="https://visually-enriched-text-playground.vercel.app/">Playground</a> · <a href="README.zh-CN.md">中文</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/overview-dark.svg" />
@@ -96,8 +96,8 @@ The homepage, documentation and standalone Playground have separate builds; see 
   <a href="https://github.com/SonghaiFan/token-flow"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/token-flow.svg" width="32" height="32" alt="Token Flow" title="Token Flow" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/aboard"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/aboard.svg" width="32" height="32" alt="Aboard" title="Aboard" /></a>&nbsp;
   <a href="https://github.com/SonghaiFan/roc-ui"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/roc.svg" width="32" height="32" alt="ROC" title="ROC" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/structured-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text · local package" /></a>&nbsp;
-  <a href="https://github.com/SonghaiFan/tasty-text"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
+  <a href="https://structured-text.vercel.app/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/structured-text.svg" width="32" height="32" alt="Structured Text" title="Structured Text" /></a>&nbsp;
+  <a href="https://songhaifan.github.io/tasty-text/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/tasty-text.svg" width="32" height="32" alt="Tasty Text" title="Tasty Text" /></a>
 </p>
 
 <p align="center"><a href="https://github.com/SonghaiFan/rea">REA</a> · <a href="https://github.com/SonghaiFan/franklin-comments">Franklin Comments</a> · <a href="https://github.com/SonghaiFan/obsidian-blog-publisher">Obsidian Blog Publisher</a></p>
