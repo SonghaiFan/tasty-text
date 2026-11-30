@@ -27,7 +27,7 @@ describe('font asset integrity',()=>{
  const css=readFileSync(new URL('fonts.css',base),'utf8');
  const assetNames=new Set(readdirSync(new URL('fonts/',base)));
  it('ships matching binaries, license notices, and unique face descriptors',()=>{
-  expect(manifest.fonts.map((f:{id:string})=>f.id)).toEqual(['geist','geist-mono','bebas-neue','grand-hotel','spectral','allo','inter','goeist','goeist-mono','goeist-serif']);
+  expect(manifest.fonts.map((f:{id:string})=>f.id)).toEqual(['geist','geist-mono','bebas-neue','grand-hotel','spectral','allo','inter','goeist','goeist-mono','goeist-serif','caveat']);
   expect([...assetNames].sort()).toEqual([...new Set(['manifest.json',...manifest.fonts.flatMap((f:{licenseFile:string;faces:{file:string}[]})=>[f.licenseFile,...f.faces.map(face=>face.file)])])].sort());
   expect(TASTY_FONTS.filter(f=>f.category!=='system').map(f=>f.id).sort()).toEqual(manifest.fonts.map((f:{id:string})=>f.id).sort());
   for(const family of manifest.fonts){

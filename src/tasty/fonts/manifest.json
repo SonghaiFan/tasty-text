@@ -359,6 +359,24 @@
           "sha256": "53749102c8314297c0312114d9444b6018fada21d075b66102586c007c36bb06"
         }
       ]
+    },
+    {
+      "id": "caveat",
+      "label": "Caveat",
+      "category": "handwritten",
+      "source": "https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/caveat",
+      "license": "OFL-1.1",
+      "licenseFile": "caveat-LICENSE.txt",
+      "faces": [
+        {
+          "file": "Caveat-Variable.woff2",
+          "weight": "400 700",
+          "style": "normal",
+          "sha256": "0c12bd9adac0079082b3f49bdfcb03731352acfe4e4f2c63a70d40e80ae467f8",
+          "sourceSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
+        }
+      ]
     }
   ]
 }

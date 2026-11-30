@@ -44,5 +44,7 @@
 .tasty-document.tasty-face-goeist-mono, .tasty-face-goeist-mono { font-family: 'Tasty Goeist Mono', ui-monospace, SFMono-Regular, monospace; }
 @font-face { font-family: 'Tasty Goeist Serif'; src: url('./fonts/GoeistSerif-Variable.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 .tasty-document.tasty-face-goeist-serif, .tasty-face-goeist-serif { font-family: 'Tasty Goeist Serif', Georgia, 'Times New Roman', serif; }
+@font-face { font-family: 'Tasty Caveat'; src: url('./fonts/Caveat-Variable.woff2') format('woff2'); font-style: normal; font-weight: 400 700; font-display: swap; }
+.tasty-document.tasty-face-caveat, .tasty-face-caveat { font-family: 'Tasty Caveat', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
 .tasty-document.tasty-face-serif, .tasty-face-serif { font-family: Georgia, 'Times New Roman', serif; }
 .tasty-document.tasty-face-mono, .tasty-face-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }

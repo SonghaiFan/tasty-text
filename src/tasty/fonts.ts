@@ -114,6 +114,13 @@ export const TASTY_FONTS = [
     "category": "serif",
     "source": "https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520",
     "license": "OFL-1.1"
+  },
+  {
+    "id": "caveat",
+    "label": "Caveat",
+    "category": "handwritten",
+    "source": "https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/caveat",
+    "license": "OFL-1.1"
   }
 ] as const;
 export type TastyFont = typeof TASTY_FONTS[number]['id'];

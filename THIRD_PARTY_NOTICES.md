@@ -73,3 +73,7 @@ Lucide retains its ISC license. The application uses one shared Lucide collectio
 ## Goeist fonts
 
 Goeist Sans, Goeist Mono and Goeist Serif by Aniket Pawar / Shadcn Labs are distributed under OFL-1.1. The unchanged WOFF2 files are pinned to [upstream commit 085f509](https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520). The full [license](src/tasty/fonts/goeist-LICENSE.txt) retains the Goeist modifications and original Geist / Vercel / basement.studio copyright notices. Source URLs and SHA-256 hashes are recorded in the font manifest.
+
+## Caveat font
+
+Caveat is Copyright 2014 The Caveat Project Authors and distributed under OFL-1.1. The [pinned Google Fonts source](https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/caveat) is losslessly compressed into a WOFF2 container without glyph subsetting. The full [license](src/tasty/fonts/caveat-LICENSE.txt), source checksum and bundled checksum are retained.
