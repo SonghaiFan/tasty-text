@@ -31,7 +31,7 @@ export type {LinkProps} from './link.js';
 export type Color='default'|'red'|'green'|'blue'|'amber'|'muted';
 export interface InlineProps {children?:ReactNode; label?:string; className?:string; interactive?:boolean}
 export interface TextProps extends InlineProps {color?:Color;face?:TastyFont;mark?:'highlight';size?:'small'|'normal'}
-export interface IconProps extends InlineProps {name:string;kind?:'react-icons'|'lucide'|'glyph'|'emoji';color?:Color}
+export interface IconProps extends InlineProps {name:string;kind?:'lucide'|'glyph'|'emoji';color?:Color}
 export interface StatusProps extends InlineProps {status:'success'|'warning'|'neutral'|'error'|'info'}
 export interface ValueProps extends InlineProps {value:number;format?:'number'|'percent'|'currency';precision?:number;currency?:string}
 export interface PortionProps extends InlineProps {value:number;total:number;unit?:string;color?:Color}
@@ -76,7 +76,7 @@ function component<P extends InlineProps>(name:ComponentName){
    }else if(typeof value==='string'||typeof value==='number')props[key]=value;
    else throw new Error(`${tag}: invalid prop "${key}".`);
   }
-  if(name==='Symbol'&&props.kind===undefined)props.kind='react-icons';
+  if(name==='Symbol'&&props.kind===undefined)props.kind='lucide';
   const diagnostics:Diagnostic[]=[];
   const value=resolveEnrichment({component:name,props,anchor:label??textOf(children),valid:true},settings.locale,diagnostics);
   if(!value.valid)throw new Error(`${tag}: ${diagnostics.filter(d=>d.severity==='error').map(d=>d.message).join(' ')}`);

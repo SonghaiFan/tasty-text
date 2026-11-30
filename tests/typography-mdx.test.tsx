@@ -3,7 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {compileMdx} from '../src/shared/compile-mdx';
 import {typographyExample,playgroundExamples} from '../src/playground/examples';
 import {storySource} from '../src/shared/apollo-story';
-import {preloadReactIcons} from '../src/tasty/react-icons';
+import {preloadLucideIcons} from '../src/tasty/icons';
 import {tastyComponents,TastyText} from '../src/tasty/mdx';
 
 describe('playground MDX source',()=>{
@@ -13,17 +13,17 @@ describe('playground MDX source',()=>{
   const Content=await compileMdx(source);
   expect(renderToStaticMarkup(<TastyText><Content components={{...tastyComponents,TastyText}}/></TastyText>)).toBeTruthy();
  });
- it('shares loaded react-icons between Icon and Sticker',async()=>{
-  await preloadReactIcons(['fa6/FaHeart']);
-  const Content=await compileMdx('<Icon name="fa6/FaHeart" />\n\n<Sticker name="fa6/FaHeart" rotate={20} />');
+ it('shares loaded Lucide icons between Icon and Sticker',async()=>{
+  await preloadLucideIcons(['heart']);
+  const Content=await compileMdx('<Icon name="heart" />\n\n<Sticker name="heart" rotate={20} />');
   const html=renderToStaticMarkup(<Content components={tastyComponents}/>);
-  expect(html.match(/data-tasty-icon="fa6\/FaHeart"/g)).toHaveLength(2);
+  expect(html.match(/class="lucide lucide-heart/g)).toHaveLength(2);
   expect(html).toContain('rotate:20deg');
  });
  it('reports an unknown sticker icon instead of silently showing nothing',async()=>{
-  await preloadReactIcons(['fa6/FaHeart']);
-  const Content=await compileMdx('<Sticker name="fa6/NotAnIcon" />');
-  expect(()=>renderToStaticMarkup(<Content components={tastyComponents}/>)).toThrow('Unknown React icon');
+  await preloadLucideIcons(['heart']);
+  const Content=await compileMdx('<Sticker name="not-an-icon" />');
+  expect(()=>renderToStaticMarkup(<Content components={tastyComponents}/>)).toThrow('Unknown Lucide icon');
  });
  it('renders the actual editable MDX with inline component props',async()=>{
   const Content=await compileMdx(typographyExample);

@@ -30,14 +30,14 @@ export const playgroundExamples = [
  {id:'typography' ,label:'文学摘录 · 首字母排版',source:typographyExample},
  {id:'component-symbol',label:'论文资料 · 识别文件类型',source:`**Attention Is All You Need** · Vaswani et al.
 
-- <a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noreferrer"><Icon name="fa6/FaFilePdf">PDF</Icon></a> — typeset paper
-- <a href="https://arxiv.org/html/1706.03762v7" target="_blank" rel="noreferrer"><Icon name="fa6/FaGlobe">HTML</Icon></a> — browser-readable version
-- <a href="https://arxiv.org/src/1706.03762" target="_blank" rel="noreferrer"><Icon name="fa6/FaFileZipper">TeX source</Icon></a> — source archive`},
+- <a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noreferrer"><Icon name="file-text">PDF</Icon></a> — typeset paper
+- <a href="https://arxiv.org/html/1706.03762v7" target="_blank" rel="noreferrer"><Icon name="globe">HTML</Icon></a> — browser-readable version
+- <a href="https://arxiv.org/src/1706.03762" target="_blank" rel="noreferrer"><Icon name="file-archive">TeX source</Icon></a> — source archive`},
  {id:'sticker',label:'行星对比 · 标识阅读对象',source:`**Three rocky worlds**
 
-- <Sticker name="fa6/FaVenus" size="1.2em" style={{color:"#a56d21"}} /> **Venus.** Its thick atmosphere traps heat in a runaway greenhouse effect.
-- <Sticker name="fa6/FaEarthAmericas" size="1.2em" style={{color:"#287b92"}} /> **Earth** has a very hospitable temperature and mix of chemicals that have made life abundant here.
-- <Sticker name="fa6/FaMars" size="1.2em" style={{color:"#b45137"}} /> **Mars** — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere.`},
+- <Sticker name="venus" size="1.2em" style={{color:"#a56d21"}} /> **Venus.** Its thick atmosphere traps heat in a runaway greenhouse effect.
+- <Sticker name="earth" size="1.2em" style={{color:"#287b92"}} /> **Earth** has a very hospitable temperature and mix of chemicals that have made life abundant here.
+- <Sticker name="mars" size="1.2em" style={{color:"#b45137"}} /> **Mars** — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere.`},
  {id:'component-badge',label:'公共卫生 · 对比根除状态',source:`**Eradication milestones**
 
 const year = 2026;

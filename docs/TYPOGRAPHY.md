@@ -99,13 +99,15 @@ Use `<Sticker kind="globe" offset={[0.15, -0.2]} rotate={-15} />` to rotate arou
 
 ### Shared icon source
 
-`Sticker` and `Icon` share the same react-icons catalog, loader and cache:
+`Sticker` and `Icon` share the same Lucide catalog, loader and cache:
 
 ```mdx
-<Icon name="fa6/FaHeart" />
-<Sticker name="fa6/FaHeart" size="1.5em" offset={[0, -0.1]} rotate={-15} />
+<Icon name="heart" />
+<Sticker name="heart" size="1.5em" offset={[0, -0.1]} rotate={-15} />
 ```
 
-Use the same `collection/ExportName` identifier from the icon catalog. Stickers inherit text color (or set `style={{color: "red"}}`). Existing `kind="globe"`, `kind="sparkles"` and custom `src` remain available; `src` takes precedence over `name`, which takes precedence over `kind`. For server rendering, await `preloadReactIcons` for the icon names, just as for Icon.
+Use the same Lucide kebab-case name, such as `heart`, for icons and stickers. Stickers inherit text color (or set `style={{color: "red"}}`). Existing `kind="globe"`, `kind="sparkles"` and custom `src` remain available; `src` takes precedence over `name`, which takes precedence over `kind`. For server rendering, await `preloadLucideIcons` for the icon names, just as for Icon.
 
 `ArtText` offers `template="poster"` and `template="literary"`. The literary template uses Spectral, with simple child spans for lines, an em element for the focal word, and small elements for the heading and signature.
+
+Applications can explicitly register icons from an optional library; see [icons](ICONS.md). The official website bundles only Lucide.

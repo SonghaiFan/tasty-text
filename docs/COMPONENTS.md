@@ -12,10 +12,10 @@ The result is <Text color="green">positive</Text>; activation reached <Value val
 
 ## Icon
 
-Choose an icon by name. React Icons is the default; kind is only needed for glyphs or emoji.
+Choose an icon by name. Lucide is the default; kind is only needed for glyphs or emoji.
 
 ```mdx
-The review is <Icon name="lu/LuCircleCheck">complete</Icon>.
+The review is <Icon name="circle-check">complete</Icon>.
 ```
 
 ## Status

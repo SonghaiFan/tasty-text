@@ -66,6 +66,6 @@ Media are educational illustrations, not endorsements. NASA partner credits are 
 
 Run `npm ci` and `npm run notices` after dependency updates. The generated inventory is platform-specific; other-platform binary distributions retain their own package notices.
 
-## Icon collections
+## Icons
 
-Lucide retains its ISC license. React Icons wraps collections with separate licenses; collection names, upstream project links and license links are retained in `src/tasty/react-icons-names.ts` and exposed by the catalog. Preserve those collection attributions and the full package notices when redistributing icons.
+Lucide retains its ISC license. The application uses one shared Lucide collection with kebab-case names. Preserve the full package notice when redistributing icons.

@@ -1,12 +1,12 @@
 import {tastyFontClass,type TastyFont} from '../fonts.js';
 import { useId, type ReactNode } from 'react';
 import type { ResolvedEnrichment, SeriesRecord } from '../schema.js';
-import { ReactIcon, LucideIcon } from '../react-icons.js';
+import { LucideIcon } from '../icons.js';
 import { Microchart } from './microchart.js';
 import { areaPaths, spotIndices } from '../sparkline-adapter.js';
 import { SYMBOLS, TONED_COLORS } from '../registry.js';
 
-export { LucideIcon } from '../react-icons.js';
+export { LucideIcon } from '../icons.js';
 function colorClass(color: unknown) { return (TONED_COLORS as readonly string[]).includes(String(color)) ? `tasty-color-${color}` : ''; }
 function stackColorClass(color:unknown,index:number) { return colorClass([String(color??'blue'),'amber','green','red','muted'][index%5]); }
 
@@ -21,7 +21,7 @@ export function Text({ enrichment, children }: EnrichmentProps) {
 export function Symbol({ enrichment, children }: EnrichmentProps) {
   const { kind, color } = enrichment.props, name = String(enrichment.props.name);
   const mark = kind === 'glyph' && Object.hasOwn(SYMBOLS.glyph,name) ? SYMBOLS.glyph[name as keyof typeof SYMBOLS.glyph] : kind === 'emoji' && name === 'relieved' ? SYMBOLS.emoji.relieved : null;
-  return <span className="tasty-symbol"><span aria-hidden="true" className={`tasty-symbol-mark ${colorClass(color)}`}>{kind === 'react-icons' ? <ReactIcon name={String(name)} size={16} aria-hidden="true" /> : kind === 'lucide' ? <LucideIcon name={name} size={16} strokeWidth={1.7} aria-hidden="true" /> : kind === 'glyph' && name === 'circle-check' ? <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : kind === 'icon' && name === 'flask' ? <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 3h6M10 3v7L4 20h16L14 10V3M7.5 14h9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : mark}</span>{children}</span>;
+  return <span className="tasty-symbol"><span aria-hidden="true" className={`tasty-symbol-mark ${colorClass(color)}`}>{kind === 'lucide' ? <LucideIcon name={name} size={16} strokeWidth={1.7} aria-hidden="true" /> : kind === 'glyph' && name === 'circle-check' ? <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : kind === 'icon' && name === 'flask' ? <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 3h6M10 3v7L4 20h16L14 10V3M7.5 14h9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : mark}</span>{children}</span>;
 }
 
 export function Value({ enrichment }: EnrichmentProps) {

@@ -27,7 +27,7 @@ Tasty Text 是一组 React 组件。应用用自己现有的方式编译 MDX（�
 
 ## 图标
 
-React Icons 名称带集合前缀（`fa6/FaHeart`）；Lucide 名称为短横线形式（`kind="lucide" name="arrow-right"`）。组件不引入图标名目录：图标集在首次使用时加载，并在那时校验名称。服务端渲染前，请先 `await preloadReactIcons(names)` / `preloadLucideIcons(names)`，以输出 SVG 并拒绝不存在的名称。`REACT_ICON_NAMES` / `REACT_ICON_SETS`（约 0.9 MB）只供图标选择器使用。
+图标统一使用 Lucide 的短横线名称，例如 `<Icon name="heart">喜爱</Icon>`。默认使用 Lucide，文字符号与 emoji 通过 kind 显式选择。唯一的共享图标集在首次使用时加载。服务端渲染前，先 `await preloadLucideIcons(names)`，以输出 SVG 并校验名称。作者工具可使用 `LUCIDE_ICON_NAMES`；内置图标无需集合前缀。自行部署时，可用 `registerIcons` 显式注册 React Icons 等可选图标，详见 [图标接入](../ICONS.md)。
 
 ## 均衡阅读排版
 

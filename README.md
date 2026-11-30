@@ -9,7 +9,7 @@
 
 <p align="center">一点 Markdown，一点文字的趣味。</p>
 
-<p align="center"><a href="https://github.com/SonghaiFan/tasty-text">GitHub</a> · <a href="https://songhaifan.github.io/tasty-text/">Homepage / 首页</a> · <a href="https://songhaifan.github.io/tasty-text/docs/">Documentation / 文档</a> · <a href="#use-with-react-and-standard-mdx--接入-react-与标准-mdx">Use with React / React 接入</a> · <a href="https://visually-enriched-text-playground.vercel.app/">Playground</a></p>
+<p align="center"><a href="https://github.com/SonghaiFan/tasty-text">GitHub</a> · <a href="https://songhaifan.github.io/tasty-text/">Homepage / 首页</a> · <a href="https://songhaifan.github.io/tasty-text/docs/">Documentation / 文档</a> · <a href="#use-with-react-and-standard-mdx--接入-react-与标准-mdx">Use with React / React 接入</a> · <a href="https://tasty-text.vercel.app/">Playground</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/overview-dark.svg" />
@@ -23,7 +23,7 @@ Tasty Text 为普通写作补充小型、可组合的 React 组件。句子继�
 ```mdx
 Visits <Line values={[12, 18, 15, 23]}>grew steadily</Line>.
 The review is <Status status="success">complete</Status>.
-<Sticker name="fa6/FaHeart" rotate={-15} />
+<Sticker name="heart" rotate={-15} />
 ```
 
 ## Use with React and standard MDX / 接入 React 与标准 MDX
@@ -97,9 +97,8 @@ The homepage, documentation and standalone Playground have separate builds; see 
 ## Guides and boundaries / 指南与边界
 
 - [MDX integration](docs/MDX.md), [components](docs/COMPONENTS.md) and [authoring](docs/AUTHORING.md).<br>[MDX 接入](docs/zh/MDX.md)、[组件](docs/zh/COMPONENTS.md)、[写作](docs/zh/AUTHORING.md)。
-- [Typography](docs/TYPOGRAPHY.md), [fonts](docs/FONTS.md) and [link previews](docs/LINK_PREVIEWS.md).<br>[排版](docs/TYPOGRAPHY.md)、[字体](docs/FONTS.md)、[链接预览](docs/LINK_PREVIEWS.md)。
+- [Icons and optional libraries](docs/ICONS.md), [typography](docs/TYPOGRAPHY.md), [fonts](docs/FONTS.md) and [link previews](docs/LINK_PREVIEWS.md).<br>[排版](docs/TYPOGRAPHY.md)、[字体](docs/FONTS.md)、[链接预览](docs/LINK_PREVIEWS.md)。
 - [StockPrice](docs/stock-price.md): frozen snapshots, opt-in live mode, history ranges and backend setup. Static hosting displays saved quotes; fetching fresh quotes requires a server endpoint.<br>[StockPrice](docs/stock-price.md)：保存行情快照、主动开启实时模式、历史区间与后端配置。纯静态站可展示已保存报价；获取新报价需要服务器接口。
-- [Upgrade from 0.2](docs/upgrading-0.3.md): 0.3 uses React and standard MDX; the old restricted-document pipeline and Writer app were removed.<br>[从 0.2 升级](docs/upgrading-0.3.md)：0.3 使用 React 与标准 MDX，旧的受限文档流水线和 Writer 应用已移除。
 - [Third-party notices](THIRD_PARTY_NOTICES.md) and [brand assets](docs/brand-assets.md).<br>[第三方说明](THIRD_PARTY_NOTICES.md)与[品牌资源](docs/brand-assets.md)。
 
 ## License / 许可证

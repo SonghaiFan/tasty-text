@@ -6,7 +6,7 @@ const page = task.page('p1');
 await page.goto('http://127.0.0.1:5173/playground/');
 console.log(await page.snapshot());
 await page.waitForSelector('.card-preview .tasty-term');
-assert.equal(await page.evaluate(()=>document.querySelectorAll('.example-card').length),15);
+assert.equal(await page.evaluate(()=>document.querySelectorAll('.example-card').length),16);
 await page.click('.card-preview .tasty-term');
 await page.waitForSelector('[role="region"]');
 assert.equal(await page.evaluate(()=>!!document.querySelector('.example-gallery')),true);

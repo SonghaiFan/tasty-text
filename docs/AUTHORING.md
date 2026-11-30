@@ -33,7 +33,7 @@ export const visits = [12, 18, 15, 23]
 
 ```mdx
 <MixedType letters="ANO" font="grand-hotel">MAKE ROOM</MixedType>
-<Sticker name="fa6/FaHeart" size="1.2em" rotate={-15} offset={[0, -0.1]} />
+<Sticker name="heart" size="1.2em" rotate={-15} offset={[0, -0.1]} />
 ```
 
 Sticker is an independent inline element. MixedType changes selected letters. ArtText is an optional outer layout. See [typography](TYPOGRAPHY.md).

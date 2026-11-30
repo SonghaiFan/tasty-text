@@ -2,9 +2,8 @@ import {stockPriceHandler} from './server/stock-price.mjs';
 import {linkPreviewHandler} from './server/link-preview.mjs';
 import mdx from '@mdx-js/rollup';
 import {tastyVariablePlugins} from './src/tasty/mdx-variables';
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync } from "node:fs";
 
 export default defineConfig(({ mode }) => {
   const home = mode === "home";
@@ -22,7 +21,7 @@ export default defineConfig(({ mode }) => {
     return transformMdx.call(this,code,id);
   };
   return {
-    plugins: [{name:'link-previews',configureServer(server){server.middlewares.use('/api/link-preview',linkPreviewHandler);server.middlewares.use('/api/stock-price',stockPriceHandler);},configurePreviewServer(server){server.middlewares.use('/api/link-preview',linkPreviewHandler);server.middlewares.use('/api/stock-price',stockPriceHandler);}},mdxPlugin, react(), ...(home ? [{ name: "writer-moved", generateBundle() { this.emitFile({ type: "asset" as const, fileName: "write/index.html", source: readFileSync("write/moved.html", "utf8") }); } } satisfies Plugin] : [])],
+    plugins: [{name:'link-previews',configureServer(server){server.middlewares.use('/api/link-preview',linkPreviewHandler);server.middlewares.use('/api/stock-price',stockPriceHandler);},configurePreviewServer(server){server.middlewares.use('/api/link-preview',linkPreviewHandler);server.middlewares.use('/api/stock-price',stockPriceHandler);}},mdxPlugin, react()],
     root: playground ? "playground" : ".",
     envDir: process.cwd(),
     base: home ? "/tasty-text/" : "/",

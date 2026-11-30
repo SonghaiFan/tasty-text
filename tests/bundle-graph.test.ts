@@ -22,7 +22,7 @@ function eagerGraph(entry:string){
 describe('icon catalogs stay out of component bundles',()=>{
  it.each(['src/tasty/mdx.tsx','src/tasty/render.tsx'])('%s does not eagerly import a generated name catalog',entry=>{
   const graph=eagerGraph(entry);
-  expect(graph).toContain('src/tasty/react-icons.tsx');
+  expect(graph).toContain('src/tasty/icons.tsx');
   expect(graph.filter(file=>/react-icons-names|lucide-names|lucide-catalog/.test(file))).toEqual([]);
  });
 });

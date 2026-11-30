@@ -9,19 +9,18 @@ export const COMPONENT_PROPS: Record<ComponentName, readonly string[]> = {
   Value: ['value', 'format', 'precision', 'currency'],
   Meter: ['value', 'total', 'unit'], Sparkline: ['values','labels','unit','domain','source', 'color', 'fill', 'spots'], BarChart: ['groups','barWidth','barSpacing','values','labels','unit','domain','source', 'color', 'negativeColor'], Badge: ['status'], Term: ['definition'],
 };
-import { reactIconStatus } from './react-icons.js';
+import { iconStatus } from './icons.js';
 export { LUCIDE_ICON_NAMES } from './lucide-names.js';
-/** Fixed fallback marks. React Icons and Lucide names are checked by their lazily loaded collections. */
+/** Fixed fallback marks. Lucide names are checked by their lazily loaded collections. */
 export const SYMBOLS = {
   glyph: { check: '✓', 'circle-check': '⊙', warning: '⚠', 'trend-up': '↗', 'trend-down': '↘', star: '★', 'arrow-right': '→' }, emoji: { relieved: '😌' }, icon: { flask: '⚗' },
 } as const;
-export const SYMBOL_KINDS = ['react-icons', 'lucide', ...Object.keys(SYMBOLS)] as const;
+export const SYMBOL_KINDS = ['lucide', ...Object.keys(SYMBOLS)] as const;
 /** False for unregistered names. A well-formed name in a collection that has not loaded yet is accepted;
- * call preloadReactIcons/preloadLucideIcons first for exact validation. */
+ * call preloadLucideIcons first for exact validation. */
 export function isSymbolName(kind: unknown, name: unknown): boolean {
   if (typeof kind !== 'string' || typeof name !== 'string') return false;
-  if (kind === 'react-icons') return reactIconStatus(name) !== 'unknown';
-  if (kind === 'lucide') return reactIconStatus(`lucide/${name}`) !== 'unknown';
+  if (kind === 'lucide') return iconStatus(name) !== 'unknown';
   return Object.hasOwn(SYMBOLS, kind) && Object.hasOwn(SYMBOLS[kind as keyof typeof SYMBOLS], name);
 }
 /** Author-facing palette. "default" inherits the surrounding text color. */

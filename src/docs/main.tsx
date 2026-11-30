@@ -16,7 +16,7 @@ const playground = import.meta.env.VITE_PLAYGROUND_URL || '/playground/';
 const repo = 'https://github.com/SonghaiFan/tasty-text';
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 const plain = (node: Node): string => node.value || (node.children || []).map(plain).join('');
-const routes: Record<string, string> = { 'AUTHORING.md': 'authoring', 'ARCHITECTURE.md': 'api', 'RELEASE-0.2.md': 'release' };
+const routes: Record<string, string> = { 'AUTHORING.md': 'authoring', 'ARCHITECTURE.md': 'api' };
 function link(url: string) {
   if (url.startsWith('#')) return url;
   const filename = url.split('/').pop() || '';
@@ -97,7 +97,7 @@ function App() {
             <a href={`#${item.id}`} aria-current={page.id === item.id ? 'page' : undefined} onClick={() => setQuery('')}>{item.label}</a>
           </React.Fragment>)}
         </nav>
-        <div className="docs-version">v0.2.0 <span>{t("研究原型", "Research prototype")}</span></div>
+        <div className="docs-version">v0.3.0 <span>{t("研究原型", "Research prototype")}</span></div>
       </aside>
       <main id="main-content" tabIndex={-1} className="docs-main">
         <div className="docs-breadcrumb">{t("文档", "Documentation")} <span>/</span> {page.label}</div>

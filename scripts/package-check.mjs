@@ -23,7 +23,7 @@ import {fileURLToPath} from 'node:url';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import * as root from 'tasty-text';
-const {preloadReactIcons,preloadLucideIcons,ReactIcon}=root;
+const {preloadLucideIcons,LucideIcon,registerIcons}=root;
 import * as mdxEntry from 'tasty-text/mdx';
 import {evaluate} from '@mdx-js/mdx';
 import {tastyVariablePlugins} from 'tasty-text/mdx-variables';
@@ -61,8 +61,10 @@ for(const family of fontManifest.fonts) {
   assert.ok(fontCSS.includes("./fonts/"+face.file));
  }
 }
-await preloadReactIcons(['fa6/FaHeart']);await preloadLucideIcons(['telescope']);
-assert.ok(renderToStaticMarkup(React.createElement(ReactIcon,{name:'fa6/FaHeart'})).includes('data-tasty-icon="fa6/FaHeart"'));
+registerIcons('app', { Mark: () => React.createElement('svg', {'data-app-icon':'mark'}) });
+assert.match(renderToStaticMarkup(React.createElement(root.Icon,{name:'app/Mark'},'Custom')),/data-app-icon/);
+await preloadLucideIcons(['heart','telescope']);
+assert.ok(renderToStaticMarkup(React.createElement(LucideIcon,{name:'heart'})).includes('lucide-heart'));
 const iconHTML=await md('Ready: <Icon kind="lucide" name="telescope" color="green">approved</Icon>; <Status status="success">done</Status> with <Text color="red">emphasis</Text>.');
 assert.match(iconHTML,/lucide-telescope/);
 assert.match(iconHTML,/tasty-badge-success/);

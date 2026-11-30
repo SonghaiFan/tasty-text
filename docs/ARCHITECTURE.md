@@ -27,7 +27,7 @@ Standard MDX is code: expressions and imports run with your application's privil
 
 ## Icons
 
-React Icons names are collection-qualified (`fa6/FaHeart`); Lucide names are kebab-case (`kind="lucide" name="arrow-right"`). Components never import a name catalog: a collection loads on first use and verifies names then. Before server rendering, `await preloadReactIcons(names)` / `preloadLucideIcons(names)` to output SVG and reject unknown names. `REACT_ICON_NAMES` / `REACT_ICON_SETS` (about 0.9 MB) are for icon pickers only.
+Icons use Lucide kebab-case names, for example `<Icon name="heart">love</Icon>`. Lucide is the default; glyph and emoji marks are explicit choices. One shared collection loads on first use. Before server rendering, await `preloadLucideIcons(names)` to render SVG and reject unknown names. `LUCIDE_ICON_NAMES` is available for authoring tools. There are no collection prefixes or parallel icon libraries.
 
 ## Balanced reading layout
 
@@ -38,3 +38,5 @@ React Icons names are collection-qualified (`fa6/FaHeart`); Lucide names are keb
 Icons repeat a written label and are hidden from assistive technology. Status keeps its written wording; color never replaces it. Charts have SVG names and descriptions with every observation, keyboard and touch inspection, and no modal. Term, Link and Wikipedia open one reading overlay at a time; Escape returns focus. Only one Tasty Text media item plays per document.
 
 Automated DOM and keyboard tests do not prove screen-reader interoperability; manual review is still required.
+
+Applications can explicitly register icons from an optional library; see [icons](ICONS.md). The official website bundles only Lucide.

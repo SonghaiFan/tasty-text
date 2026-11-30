@@ -12,10 +12,10 @@ The result is <Text color="green">positive</Text>; activation reached <Value val
 
 ## Icon
 
-直接填写图标 name，默认 React Icons；使用文字符号或 emoji 时才需要 kind。
+直接填写图标 name，默认 Lucide；使用文字符号或 emoji 时才需要 kind。
 
 ```mdx
-The review is <Icon name="lu/LuCircleCheck">complete</Icon>.
+The review is <Icon name="circle-check">complete</Icon>.
 ```
 
 ## Status
@@ -42,7 +42,7 @@ Wikipedia、Link 和 Term 共用引用样式，以前缀图标区分；不需要
 
 ### Wikipedia
 
-保存词条摘要和可选图片；Writer 与 Playground 可以从维基百科链接获取内容。
+保存词条摘要和可选图片；Playground 可以从维基百科链接获取内容。
 
 ```mdx
 The <Wikipedia url="https://en.wikipedia.org/wiki/Apollo_11" summary="The first crewed mission to land on the Moon.">Apollo 11 mission</Wikipedia> landed in 1969.

@@ -46,10 +46,12 @@
       "licenseFile": "bebas-neue-LICENSE.txt",
       "faces": [
         {
-          "file": "BebasNeue-Regular.ttf",
+          "file": "BebasNeue-Regular.woff2",
           "weight": "400",
           "style": "normal",
-          "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+          "sha256": "73133df9cd908ebd162f4747ac2db887f21102536505cb1abc4e5e89b56d9ae0",
+          "sourceSha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         }
       ]
     },
@@ -63,10 +65,12 @@
       "licenseFile": "grand-hotel-LICENSE.txt",
       "faces": [
         {
-          "file": "GrandHotel-Regular.ttf",
+          "file": "GrandHotel-Regular.woff2",
           "weight": "400",
           "style": "normal",
-          "sha256": "ec7ae65d49c936cb5ed32534ab74dbd40c56733de5145ac3aae9da362e02b50f"
+          "sha256": "27c21e255d1473215fc40a519bdd0b488e6bad4ad92613137a7b802b408373d6",
+          "sourceSha256": "ec7ae65d49c936cb5ed32534ab74dbd40c56733de5145ac3aae9da362e02b50f",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         }
       ]
     },
@@ -80,88 +84,116 @@
       "licenseFile": "spectral-LICENSE.txt",
       "faces": [
         {
-          "file": "Spectral-Bold.ttf",
+          "file": "Spectral-Bold.woff2",
           "weight": "700",
           "style": "normal",
-          "sha256": "70ddb1ec6ae3b0b8d0c79231f670de786978f19baeba2130757526e407aebf9b"
+          "sha256": "f9c02ab92278a7a4f5dffc94c8e3dafe10f9b9bf7de1ea1868761fdc102af69e",
+          "sourceSha256": "70ddb1ec6ae3b0b8d0c79231f670de786978f19baeba2130757526e407aebf9b",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-BoldItalic.ttf",
+          "file": "Spectral-BoldItalic.woff2",
           "weight": "700",
           "style": "italic",
-          "sha256": "709fa4f2da9be216fd52125db2d6caa4f90150f48de1a453c9ecf91117ab49b6"
+          "sha256": "92c48a215f5cdb44cf14e3397d8a69d0f87c09baa91b04387699a679fe9508fa",
+          "sourceSha256": "709fa4f2da9be216fd52125db2d6caa4f90150f48de1a453c9ecf91117ab49b6",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-ExtraBold.ttf",
+          "file": "Spectral-ExtraBold.woff2",
           "weight": "800",
           "style": "normal",
-          "sha256": "af3f8513db8d047ebecb1682b5e04dfc12ec7e6b51b71654d4d348f12a5e6b5a"
+          "sha256": "fd6cbeb01d1fd08897464a793412985006189dbd6b44382c30d46d7e1360b81e",
+          "sourceSha256": "af3f8513db8d047ebecb1682b5e04dfc12ec7e6b51b71654d4d348f12a5e6b5a",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-ExtraBoldItalic.ttf",
+          "file": "Spectral-ExtraBoldItalic.woff2",
           "weight": "800",
           "style": "italic",
-          "sha256": "680ba360e376759b54f33154a89e3c75842d4cf8faa498a717c3e1a65a93305a"
+          "sha256": "f99bdf4da57ac22b57b80ff933c8f80a48f61a2d2770adf3a739116af7126803",
+          "sourceSha256": "680ba360e376759b54f33154a89e3c75842d4cf8faa498a717c3e1a65a93305a",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-ExtraLight.ttf",
+          "file": "Spectral-ExtraLight.woff2",
           "weight": "200",
           "style": "normal",
-          "sha256": "5d852db897fd7ad5ce640a6e88f1cd70eac75777c541d02d86749af8d4797ff1"
+          "sha256": "09fa49fcf4707b304d98ea282ea806802f02596f09bcef5d48c5628b55405f8d",
+          "sourceSha256": "5d852db897fd7ad5ce640a6e88f1cd70eac75777c541d02d86749af8d4797ff1",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-ExtraLightItalic.ttf",
+          "file": "Spectral-ExtraLightItalic.woff2",
           "weight": "200",
           "style": "italic",
-          "sha256": "492e823b5d8d67d2f18fe06938d84e8decee24b1790d4c6ebdade3cbd1b83b44"
+          "sha256": "4006a37fec261fd90889f35e6743f33d0acb8961a377ef8a4da85899930330ed",
+          "sourceSha256": "492e823b5d8d67d2f18fe06938d84e8decee24b1790d4c6ebdade3cbd1b83b44",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-Italic.ttf",
+          "file": "Spectral-Italic.woff2",
           "weight": "400",
           "style": "italic",
-          "sha256": "7ec97244259db4008c4b1224c7914e5371c797c0044af9d85c2d761ba0e5f787"
+          "sha256": "d09682c8612c12e81996b2ecb8aa10294d9765903d94436ca1f553ee180d8a94",
+          "sourceSha256": "7ec97244259db4008c4b1224c7914e5371c797c0044af9d85c2d761ba0e5f787",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-Light.ttf",
+          "file": "Spectral-Light.woff2",
           "weight": "300",
           "style": "normal",
-          "sha256": "a2a530303d326473b69ab7863b879e9203ec747e51d5fa7c7b19e0e975e00740"
+          "sha256": "9733a4913a817fb118b9a6c394f201b76ba6f9ad27e4a96ca3b82d4e68c6084a",
+          "sourceSha256": "a2a530303d326473b69ab7863b879e9203ec747e51d5fa7c7b19e0e975e00740",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-LightItalic.ttf",
+          "file": "Spectral-LightItalic.woff2",
           "weight": "300",
           "style": "italic",
-          "sha256": "4cb424aeb1d6b822e9ce6213789afeabd403c6765fc7339e184c27ae4d6a6b01"
+          "sha256": "b87cb50829e498d5a3646a81f4f0c3fc5b5799c9e2d92d51babe811d6e9667fd",
+          "sourceSha256": "4cb424aeb1d6b822e9ce6213789afeabd403c6765fc7339e184c27ae4d6a6b01",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-Medium.ttf",
+          "file": "Spectral-Medium.woff2",
           "weight": "500",
           "style": "normal",
-          "sha256": "f385bc588599c879112272711d4acecc126674009d747a27284f59e93a240e83"
+          "sha256": "e8c86fd82132cf1f8b0208ae290483330d1dda23682849062133c209a1e72443",
+          "sourceSha256": "f385bc588599c879112272711d4acecc126674009d747a27284f59e93a240e83",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-MediumItalic.ttf",
+          "file": "Spectral-MediumItalic.woff2",
           "weight": "500",
           "style": "italic",
-          "sha256": "82388c41e76d6417ce9947418fa2cda1ed99f24d4ff295b2f05572178127663f"
+          "sha256": "ac4570403ff2fe6e47fe37972863bc3b4ae91003e877f1174e76231dd3d42a11",
+          "sourceSha256": "82388c41e76d6417ce9947418fa2cda1ed99f24d4ff295b2f05572178127663f",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-Regular.ttf",
+          "file": "Spectral-Regular.woff2",
           "weight": "400",
           "style": "normal",
-          "sha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d"
+          "sha256": "5f88bde323ef519fc1a1a5dab8bcaf36b9cbab9b2c14518c9530751216c4db09",
+          "sourceSha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-SemiBold.ttf",
+          "file": "Spectral-SemiBold.woff2",
           "weight": "600",
           "style": "normal",
-          "sha256": "5f86915a744832ecf6e4a17ab04bea091b9fa992ef5164ff65ae34c1da2fe94b"
+          "sha256": "9abc25c14a3e703153a6e1ba1c5c48587dd97611f4b695851ba11b236fda4b6f",
+          "sourceSha256": "5f86915a744832ecf6e4a17ab04bea091b9fa992ef5164ff65ae34c1da2fe94b",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Spectral-SemiBoldItalic.ttf",
+          "file": "Spectral-SemiBoldItalic.woff2",
           "weight": "600",
           "style": "italic",
-          "sha256": "46ad3a9f93b98dc2dbdeee265e76eb846c5be912aa8f09f42e3692706c6f563b"
+          "sha256": "3f07ba3e670cf0cb3ab3a85a84d8806a21e07bfd1f1e1dd9fb91b1de482ae78f",
+          "sourceSha256": "46ad3a9f93b98dc2dbdeee265e76eb846c5be912aa8f09f42e3692706c6f563b",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         }
       ]
     },
@@ -246,16 +278,20 @@
       "licenseFile": "inter-LICENSE.txt",
       "faces": [
         {
-          "file": "Inter-Italic-opsz-wght.ttf",
+          "file": "Inter-Italic-opsz-wght.woff2",
           "weight": "100 900",
           "style": "italic",
-          "sha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6"
+          "sha256": "529409a8fc483c5e350ef5ac07ffe5f75671e3e35d1b2fe04e8ca3cdc916da72",
+          "sourceSha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         },
         {
-          "file": "Inter-opsz-wght.ttf",
+          "file": "Inter-opsz-wght.woff2",
           "weight": "100 900",
           "style": "normal",
-          "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+          "sha256": "cce1d8b3a7e2fa095c2c17846049dda44347989f1ae175c1f79b1f88d924bdf6",
+          "sourceSha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+          "conversion": "Lossless WOFF2 container compression with fontTools 4.69.1; no glyph subsetting."
         }
       ]
     }
