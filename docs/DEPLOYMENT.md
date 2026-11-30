@@ -8,6 +8,8 @@ The homepage and Playground are separate static Vite builds from this repository
 
 The Vercel project belongs to `songhaifans-projects` and is linked to the repository’s `main` branch.
 
+The primary Vercel project is `visually-enriched-text-playground`. The compatibility project `vet-write` serves the same Playground at `https://visually-enriched-text-writer.vercel.app/`. Both connect to `SonghaiFan/tasty-text`, use the root `vercel.json`, and deploy the `api/` handlers for link previews and stock prices. Keep both addresses working for existing links and browser drafts.
+
 | Target | Build | Output | Hosting |
 | --- | --- | --- | --- |
 | Homepage + documentation | `npm run build:home` | `home-dist/` | GitHub Pages at `/tasty-text/` |

@@ -30,7 +30,7 @@ export function App(){
 
  async function copy(){try{await navigator.clipboard.writeText(source);setMessage('已复制 MDX');}catch{setMessage('请在编辑器中选择并复制 MDX');}}
  return <div className="playground">
-  <header className="masthead"><a className="wordmark" href={import.meta.env.VITE_HOME_URL||'/'}><Brand/></a><a href={import.meta.env.BASE_URL+'docs/'}>Docs</a></header>
+  <header className="masthead"><a className="wordmark" href={import.meta.env.VITE_HOME_URL||'/'}><Brand/></a><a href={import.meta.env.VITE_DOCS_URL||import.meta.env.BASE_URL+'docs/'}>Docs</a></header>
   <main>
    <header className="intro"><h1>{sample?playgroundExamples.find(item=>item.id===sample)?.label:'A little more taste.'}</h1><p>{sample?'直接编辑 MDX，实时查看效果。':'直接试试卡片里的交互，再编辑 MDX，写出自己的表达。'}</p></header>
    {!sample?<div className="example-gallery" aria-label="Example gallery">{playgroundExamples.filter(item=>item.id!=='apollo').map(item=><article className="example-card" key={item.id}>
