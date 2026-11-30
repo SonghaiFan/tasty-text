@@ -93,6 +93,27 @@ export const TASTY_FONTS = [
     "category": "sans",
     "source": "https://github.com/google/fonts/tree/5bd87dfc525c8a0d1d8529d3684716e00c3fc59a/ofl/inter",
     "license": "OFL-1.1"
+  },
+  {
+    "id": "goeist",
+    "label": "Goeist Sans",
+    "category": "rounded",
+    "source": "https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520",
+    "license": "OFL-1.1"
+  },
+  {
+    "id": "goeist-mono",
+    "label": "Goeist Mono",
+    "category": "mono",
+    "source": "https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520",
+    "license": "OFL-1.1"
+  },
+  {
+    "id": "goeist-serif",
+    "label": "Goeist Serif",
+    "category": "serif",
+    "source": "https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520",
+    "license": "OFL-1.1"
   }
 ] as const;
 export type TastyFont = typeof TASTY_FONTS[number]['id'];

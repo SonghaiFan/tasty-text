@@ -9,7 +9,7 @@ export function FontShowcase() {
  const [size, setSize] = useState(36);
  return <section id="fonts" className="font-showcase" aria-labelledby="font-showcase-title">
   <header className="font-showcase-heading">
-   <div><h2 id="font-showcase-title">A voice for every word.</h2><p>Seven built-in fonts. Try your own words and compare them side by side.</p></div>
+   <div><h2 id="font-showcase-title">A voice for every word.</h2><p>{families.length} built-in fonts. Try your own words and compare them side by side.</p></div>
    <span className="font-showcase-label">Built-in type</span>
   </header>
   <div className="font-showcase-controls">

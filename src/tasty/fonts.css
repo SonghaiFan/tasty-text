@@ -36,5 +36,13 @@
 @font-face { font-family: 'Tasty Inter'; src: url('./fonts/Inter-Italic-opsz-wght.woff2') format('woff2'); font-style: italic; font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Tasty Inter'; src: url('./fonts/Inter-opsz-wght.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
 .tasty-document.tasty-face-inter, .tasty-face-inter { font-family: 'Tasty Inter', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+@font-face { font-family: 'Tasty Goeist Sans'; src: url('./fonts/Goeist-Variable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Tasty Goeist Sans'; src: url('./fonts/Goeist-Italic-Variable.woff2') format('woff2'); font-style: italic; font-weight: 100 900; font-display: swap; }
+.tasty-document.tasty-face-goeist, .tasty-face-goeist { font-family: 'Tasty Goeist Sans', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+@font-face { font-family: 'Tasty Goeist Mono'; src: url('./fonts/GoeistMono-Variable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Tasty Goeist Mono'; src: url('./fonts/GoeistMono-Italic-Variable.woff2') format('woff2'); font-style: italic; font-weight: 100 900; font-display: swap; }
+.tasty-document.tasty-face-goeist-mono, .tasty-face-goeist-mono { font-family: 'Tasty Goeist Mono', ui-monospace, SFMono-Regular, monospace; }
+@font-face { font-family: 'Tasty Goeist Serif'; src: url('./fonts/GoeistSerif-Variable.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+.tasty-document.tasty-face-goeist-serif, .tasty-face-goeist-serif { font-family: 'Tasty Goeist Serif', Georgia, 'Times New Roman', serif; }
 .tasty-document.tasty-face-serif, .tasty-face-serif { font-family: Georgia, 'Times New Roman', serif; }
 .tasty-document.tasty-face-mono, .tasty-face-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }

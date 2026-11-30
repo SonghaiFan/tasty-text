@@ -69,3 +69,7 @@ Run `npm ci` and `npm run notices` after dependency updates. The generated inven
 ## Icons
 
 Lucide retains its ISC license. The application uses one shared Lucide collection with kebab-case names. Preserve the full package notice when redistributing icons.
+
+## Goeist fonts
+
+Goeist Sans, Goeist Mono and Goeist Serif by Aniket Pawar / Shadcn Labs are distributed under OFL-1.1. The unchanged WOFF2 files are pinned to [upstream commit 085f509](https://github.com/shadcn-labs/goeist-font/tree/085f5090d43813e72304b712f6ab8e0630007520). The full [license](src/tasty/fonts/goeist-LICENSE.txt) retains the Goeist modifications and original Geist / Vercel / basement.studio copyright notices. Source URLs and SHA-256 hashes are recorded in the font manifest.
