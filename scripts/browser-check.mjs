@@ -1,0 +1,42 @@
+// Run via ego-browser with the local dev server listening on port 5173.
+const assert = (await import('node:assert/strict')).default;
+const task = await taskSpace('Tasty Text shared MDX regression');
+console.log({taskSpaceId:task.spaceId});
+const page = task.page('p1');
+await page.goto('http://127.0.0.1:5173/playground/');
+console.log(await page.snapshot());
+await page.waitForSelector('.card-preview .tasty-term');
+assert.equal(await page.evaluate(()=>document.querySelectorAll('.example-card').length),15);
+await page.click('.card-preview .tasty-term');
+await page.waitForSelector('[role="region"]');
+assert.equal(await page.evaluate(()=>!!document.querySelector('.example-gallery')),true);
+await page.keyboard.press('Escape');
+await page.click('button[aria-label="编辑 论文阅读 · 就地释义"]');
+await page.waitForSelector('textarea[aria-label="MDX source"]');
+await page.fill('textarea[aria-label="MDX source"]','<Sticker rotate={');
+await page.waitForSelector('.tasty-mdx-error');
+await page.fill('textarea[aria-label="MDX source"]','Edited <Status status="success">ready</Status>.');
+await page.waitForFunction(()=>!document.querySelector('.tasty-mdx-error')&&document.querySelector('.mdx-preview')?.textContent.includes('Edited'));
+await page.click('text="← Gallery"');
+await page.waitForFunction(()=>Array.from(document.querySelectorAll('.card-preview')).some(e=>e.textContent.includes('Edited')));
+assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('.card-preview')).filter(e=>e.scrollHeight>e.clientHeight+1).length),0);
+// A long media anchor must keep its icon beside the first line.
+await page.click('button[aria-label="编辑 天文报道 · 查看图像"]');
+await page.waitForSelector('textarea');
+await page.fill('textarea','<div style={{width:240}}><Image src="/examples/gallery/webb-deep-field.jpg" alt="Deep field">near-infrared image of galaxy cluster SMACS 0723</Image></div>');
+await page.waitForSelector('.mdx-preview .tasty-image-trigger');
+assert.equal(await page.evaluate(()=>{
+ const button=document.querySelector('.mdx-preview .tasty-image-trigger');
+ const icon=button.querySelector('svg').getBoundingClientRect();
+ const title=button.querySelector('.tasty-media-retained-title');
+ const range=document.createRange();range.setStart(title.firstChild,0);range.setEnd(title.firstChild,1);
+ const first=range.getBoundingClientRect(),center=icon.top+icon.height/2;
+ return center>=first.top&&center<=first.bottom;
+}),true);
+await page.goto('http://127.0.0.1:5173/');
+await page.waitForFunction(()=>document.querySelector('.apollo-home-case')?.textContent.includes('More time. More ground.'));
+assert.equal(await page.evaluate(()=>document.querySelectorAll('.tasty-mdx-error').length),0);
+await page.cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+console.log('Gallery interaction, MDX recovery, draft persistence, full Apollo and mobile layout passed.');
+await task.finish({keep:[]});

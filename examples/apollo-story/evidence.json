@@ -1,0 +1,162 @@
+{
+  "sources": {
+    "landings": {
+      "kind": "NASA historical data",
+      "description": "NASA NSSDCA, Apollo Lunar Landings (1969-1972), table updated 6 March 2017; checked 20 November 2026. https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html . Values reproduced as listed; in particular Apollo 15 sample return is 77.31 kg. Derived sums and differences use the rounded table values."
+    },
+    "mission": {
+      "kind": "NASA mission overview",
+      "description": "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/ and https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html . Crew of three; total flight 195:18:35; lunar surface stay 21.6 hours. Full flight rounded to 195.31 hours for comparison; 200 hours is an editorial scale bound, not an operational target."
+    }
+  },
+  "data": {
+    "crew": {
+      "kind": "scalar",
+      "label": "Apollo 11 crew",
+      "value": 3,
+      "source": "mission"
+    },
+    "totalSamples": {
+      "kind": "scalar",
+      "label": "Sum of six mission sample returns",
+      "value": 381.72,
+      "precision": 2,
+      "source": "landings"
+    },
+    "earlySamples": {
+      "kind": "portion",
+      "label": "Sample return through Apollo 14 as a share of all six landings",
+      "value": 98.18,
+      "total": 381.72,
+      "unit": "kg",
+      "source": "landings"
+    },
+    "samples": {
+      "kind": "series",
+      "label": "Sample return by mission",
+      "unit": "kg",
+      "order": "ordinal",
+      "labels": [
+        "Apollo 11",
+        "Apollo 12",
+        "Apollo 14",
+        "Apollo 15",
+        "Apollo 16",
+        "Apollo 17"
+      ],
+      "values": [
+        21.55,
+        34.35,
+        42.28,
+        77.31,
+        95.71,
+        110.52
+      ],
+      "domain": [
+        0,
+        120
+      ],
+      "source": "landings"
+    },
+    "eva": {
+      "kind": "series",
+      "label": "Lunar EVA time by mission",
+      "unit": "hours",
+      "order": "ordinal",
+      "labels": [
+        "Apollo 11",
+        "Apollo 12",
+        "Apollo 14",
+        "Apollo 15",
+        "Apollo 16",
+        "Apollo 17"
+      ],
+      "values": [
+        2.53,
+        7.75,
+        9.38,
+        19.13,
+        20.23,
+        22.07
+      ],
+      "domain": [
+        0,
+        24
+      ],
+      "source": "landings"
+    },
+    "traverse": {
+      "kind": "series",
+      "label": "Traverse distance by mission",
+      "unit": "km",
+      "order": "ordinal",
+      "labels": [
+        "Apollo 11",
+        "Apollo 12",
+        "Apollo 14",
+        "Apollo 15",
+        "Apollo 16",
+        "Apollo 17"
+      ],
+      "values": [
+        0.25,
+        1.35,
+        3.45,
+        27.9,
+        27,
+        35
+      ],
+      "domain": [
+        0,
+        36
+      ],
+      "source": "landings"
+    },
+    "traverseChanges": {
+      "kind": "series",
+      "label": "Change in traverse distance from previous landing",
+      "unit": "km",
+      "order": "ordinal",
+      "labels": [
+        "11 to 12",
+        "12 to 14",
+        "14 to 15",
+        "15 to 16",
+        "16 to 17"
+      ],
+      "values": [
+        1.1,
+        2.1,
+        24.45,
+        -0.9,
+        8
+      ],
+      "domain": [
+        -1,
+        25
+      ],
+      "source": "landings"
+    },
+    "surfaceWindow": {
+      "kind": "series",
+      "label": "Surface stay compared with total flight",
+      "unit": "hours",
+      "order": "ordinal",
+      "labels": [
+        "Full flight reference",
+        "Lunar surface stay",
+        "Chart scale bound"
+      ],
+      "values": [
+        195.31,
+        21.6,
+        200
+      ],
+      "domain": [
+        0,
+        200
+      ],
+      "source": "mission"
+    }
+  }
+}

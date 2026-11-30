@@ -1,0 +1,8 @@
+.tasty-brand { display:inline-flex; align-items:center; gap:.5em; white-space:nowrap; font:600 18px/1.2 system-ui,sans-serif; letter-spacing:-.035em; }
+.tasty-brand img { display:block; width:1.7em; height:1.55em; object-fit:contain; flex:none; }
+@media(prefers-color-scheme:dark) { .tasty-brand img { filter:invert(1); } }
+[data-theme='light'] .tasty-brand img { filter:none; }
+[data-theme='dark'] .tasty-brand img { filter:invert(1); }
+
+.home .brand .tasty-brand, .docs-brand .tasty-brand, .tasty-brand > span { color:inherit; font-weight:600; padding:0; }
+@media(max-width:600px) { .write-brand .tasty-brand { font-size:14px; } }

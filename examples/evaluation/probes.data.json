@@ -1,0 +1,8 @@
+{
+  "sources": {"demo": {"kind":"synthetic","description":"Invented probe observations; no independent verification."}},
+  "data": {
+    "narrow": {"kind":"series","label":"Desk A","unit":"requests","order":"ordinal","labels":["Start","End"],"values":[4,6],"domain":[0,10],"source":"demo"},
+    "wide": {"kind":"series","label":"Desk B","unit":"requests","order":"ordinal","labels":["Start","End"],"values":[40,60],"domain":[0,100],"source":"demo"},
+    "missing": {"kind":"series","label":"Recorded visits","unit":"visits","order":"ordinal","labels":["Monday","Tuesday","Wednesday","Thursday","Friday"],"values":[2,4,null,6,8],"domain":[0,10],"source":"demo"}
+  }
+}

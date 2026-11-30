@@ -1,0 +1,56 @@
+[
+  {
+    "id": "library",
+    "condition": "plain",
+    "source": "library.plain.mdx",
+    "evidence": "library.data.json"
+  },
+  {
+    "id": "library",
+    "condition": "typography",
+    "source": "library.typography.mdx",
+    "evidence": "library.data.json"
+  },
+  {
+    "id": "library",
+    "condition": "data",
+    "source": "library.data.mdx",
+    "evidence": "library.data.json"
+  },
+  {
+    "id": "garden",
+    "condition": "plain",
+    "source": "garden.plain.mdx",
+    "evidence": "garden.data.json"
+  },
+  {
+    "id": "garden",
+    "condition": "typography",
+    "source": "garden.typography.mdx",
+    "evidence": "garden.data.json"
+  },
+  {
+    "id": "garden",
+    "condition": "data",
+    "source": "garden.data.mdx",
+    "evidence": "garden.data.json"
+  },
+  {
+    "id": "workshop",
+    "condition": "plain",
+    "source": "workshop.plain.mdx",
+    "evidence": "workshop.data.json"
+  },
+  {
+    "id": "workshop",
+    "condition": "typography",
+    "source": "workshop.typography.mdx",
+    "evidence": "workshop.data.json"
+  },
+  {
+    "id": "workshop",
+    "condition": "data",
+    "source": "workshop.data.mdx",
+    "evidence": "workshop.data.json"
+  }
+]

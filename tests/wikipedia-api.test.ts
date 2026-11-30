@@ -1,0 +1,16 @@
+import {describe,it,expect,vi} from 'vitest';
+import {fetchWikipediaPreview,wikipediaArticle} from '../src/tasty/wikipedia-api';
+import {createElement} from 'react';
+import {Wikipedia} from '../src/tasty/mdx';
+import {html} from './helpers';
+const page={ns:0,title:'Apollo 11',extract:'A lunar mission.',lastrevid:123,thumbnail:{source:'https://thumb.wikimedia.org/wikipedia/commons/a.jpg'},pageimage:'Moon.jpg'};
+const fake=(value:unknown)=>vi.fn(async()=>new Response(JSON.stringify(value))) as unknown as typeof fetch;
+describe('Wikipedia API authoring',()=>{
+ it('fetches plain text and image in one anonymous CORS request, retaining attribution',async()=>{const request=fake({query:{pages:[page]}});const result=await fetchWikipediaPreview('https://en.wikipedia.org/wiki/Apollo_11',{fetch:request});expect(result).toMatchObject({title:'Apollo 11',summary:'A lunar mission.',image:page.thumbnail.source,revision:'123',attribution:'wikipedia',imageSource:'https://en.wikipedia.org/wiki/File%3AMoon.jpg'});const [url,options]=vi.mocked(request).mock.calls[0];expect(new URL(String(url)).searchParams.get('explaintext')).toBe('1');expect(new URL(String(url)).searchParams.get('origin')).toBe('*');expect(options?.credentials).toBe('omit');expect(options?.signal).toBeInstanceOf(AbortSignal);expect(html(createElement('p',null,'The ',createElement(Wikipedia,{...result},'mission'),'.'))).toContain('tasty-wikipedia-trigger');});
+ it('normalizes mobile URLs and ignores article fragment/query',()=>{expect(wikipediaArticle('https://zh.m.wikipedia.org/wiki/阿波罗11号?x=1#历史')).toMatchObject({origin:'https://zh.wikipedia.org',title:'阿波罗11号'});});
+ it('uses the resolved title after a redirect and supports no-image articles',async()=>{const result=await fetchWikipediaPreview('https://en.wikipedia.org/wiki/Old_title',{fetch:fake({query:{pages:[{...page,title:'New title',thumbnail:undefined,pageimage:undefined}]}})});expect(result.url).toBe('https://en.wikipedia.org/wiki/New_title');expect(result.image).toBeUndefined();});
+ it.each([{missing:true},{...page,pageprops:{disambiguation:''}},{...page,extract:''},{...page,ns:1}])('rejects unusable article responses',async p=>{await expect(fetchWikipediaPreview('https://en.wikipedia.org/wiki/A',{fetch:fake({query:{pages:[p]}})})).rejects.toThrow();});
+ it('never requests an arbitrary URL',async()=>{const request=fake({});await expect(fetchWikipediaPreview('https://evil.test/wiki/A',{fetch:request})).rejects.toThrow();expect(request).not.toHaveBeenCalled();});
+ it('discards untrusted image URLs',async()=>{const result=await fetchWikipediaPreview('https://en.wikipedia.org/wiki/A',{fetch:fake({query:{pages:[{...page,thumbnail:{source:'https://evil.test/image.png'}}]}})});expect(result.image).toBeUndefined();});
+ it('propagates cancellation and rejects service errors',async()=>{const controller=new AbortController();controller.abort();const request=vi.fn(async(_url,options)=>{expect(options.signal.aborted).toBe(true);throw new DOMException('Aborted','AbortError');}) as unknown as typeof fetch;await expect(fetchWikipediaPreview('https://en.wikipedia.org/wiki/A',{signal:controller.signal,fetch:request})).rejects.toThrow('Aborted');await expect(fetchWikipediaPreview('https://en.wikipedia.org/wiki/A',{fetch:fake({error:{code:'bad'}})})).rejects.toThrow();});
+});

@@ -1,0 +1,392 @@
+@import "./fonts.css";
+.tasty-document {
+  --tasty-accent: #171717;
+  --tasty-muted: #666666;
+  --tasty-line: #e5e5e5;
+  --tasty-highlight: #ebebeb;
+  --tasty-error: #c22b2b;
+  color: inherit;
+  font-family: inherit;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tasty-document p, .tasty-document blockquote, .tasty-document pre, .tasty-document ul, .tasty-document ol { margin-block: 1em; }
+.tasty-document h1, .tasty-document h2, .tasty-document h3, .tasty-document h4, .tasty-document h5, .tasty-document h6 { line-height: 1.25; text-wrap: balance; }
+.tasty-document a { color: var(--tasty-accent); text-underline-offset: .2em; }
+.tasty-document pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1em; border: 1px solid var(--tasty-line); border-radius: .3em; }
+.tasty-document code { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .87em; }
+.tasty-document blockquote { border-inline-start: 2px solid var(--tasty-line); margin-inline: 0; padding-inline-start: 1.1em; color: var(--tasty-muted); }
+.tasty-document ul, .tasty-document ol { padding-inline-start: 1.4em; }
+.tasty-face-serif { font-family: Georgia, 'Times New Roman', serif; }
+.tasty-face-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+.tasty-highlight { background: var(--tasty-highlight); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* Align the mark's box with the text, independently of SVG or font baselines. */
+.tasty-symbol-mark { display: inline-flex; align-items: center; justify-content: center; margin-inline: .1em; width: 1em; height: 1em; vertical-align: middle; position: relative; top: -.08em; line-height: 1; }
+.tasty-symbol-mark svg { display: block; flex: none; width: 1em; height: 1em; }
+.tasty-value, .tasty-meter-label { font-variant-numeric: tabular-nums; }
+.tasty-meter-bar { display: inline-block; width: 2.5em; height: .42em; vertical-align: .12em; margin-inline-end: .3em; border: 1px solid currentColor; border-radius: .1em; overflow: hidden; color: var(--tasty-accent); }
+.tasty-meter-bar > span { display: block; height: 100%; background: currentColor; }
+.tasty-sparkline-chart { display: inline-block; width: 3.6em; height: 1em; margin-inline-start: .25em; vertical-align: -.1em; color: var(--tasty-chart-line); overflow: visible; }
+.tasty-term-button { display: inline; border: 0; border-block-end: 1px dotted currentColor; padding: 0; margin: 0; font: inherit; color: inherit; background: transparent; cursor: pointer; text-align: inherit; line-height: inherit; overflow-wrap: anywhere; }
+.tasty-term-button:hover { color: var(--tasty-accent); border-block-end-style: solid; }
+.tasty-term-button:focus-visible, .tasty-document summary:focus-visible, .tasty-document a:focus-visible { outline: 2px solid var(--tasty-accent); outline-offset: 3px; border-radius: 1px; }
+.tasty-term-definition { color: var(--tasty-muted); }
+.tasty-no-trend { color: var(--tasty-muted); font-size: .85em; }
+.tasty-invalid { color: var(--tasty-error); text-decoration: underline wavy; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.tasty-validation-notice { color: var(--tasty-error); font-family: inherit; font-size: .875em; line-height: 1.5; padding: .7em 1em; border: 1px solid currentColor; border-radius: .3em; }
+.tasty-details { margin-block-start: 2em; padding-block-start: 1em; border-block-start: 1px solid var(--tasty-line); font-family: inherit; font-size: .875em; line-height: 1.7; color: var(--tasty-muted); }
+.tasty-details summary { cursor: pointer; color: var(--tasty-accent); }
+.tasty-details li { margin-block: .6em; }
+@media (prefers-color-scheme: dark) {
+  .tasty-document { --tasty-accent: #ededed; --tasty-muted: #a1a1a1; --tasty-line: #333333; --tasty-highlight: #333333; --tasty-error: #ff8080; }
+}
+[data-theme='light'] .tasty-document { --tasty-accent: #171717; --tasty-muted: #666666; --tasty-line: #e5e5e5; --tasty-highlight: #ebebeb; --tasty-error: #c22b2b; }
+[data-theme='dark'] .tasty-document { --tasty-accent: #ededed; --tasty-muted: #a1a1a1; --tasty-line: #333333; --tasty-highlight: #333333; --tasty-error: #ff8080; }
+@media print {
+  .tasty-document { color: #000; --tasty-accent: #000; --tasty-muted: #333; --tasty-line: #aaa; --tasty-highlight: transparent; }
+  .tasty-document .tasty-term-definition[hidden] { display: inline; }
+  .tasty-document details > * { display: block !important; }
+  .tasty-document .tasty-term-button { border-block-end-style: solid; }
+  .tasty-document .tasty-meter-bar > span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Finite semantic tokens; authored MDX never supplies CSS or arbitrary colors. */
+.tasty-document { --tasty-chart-line:#19a854; --tasty-chart-bars:#6c9eed; --tasty-red:#c62828; --tasty-green:#087d36; --tasty-blue:#0866d9; --tasty-amber:#995b00; }
+.tasty-color-red { color:var(--tasty-red); }
+.tasty-color-green { color:var(--tasty-green); }
+.tasty-color-blue { color:var(--tasty-blue); }
+.tasty-color-amber { color:var(--tasty-amber); }
+.tasty-color-muted { color:var(--tasty-muted); }
+.tasty-size-small { font-size:.8em; }
+.tasty-badge { display:inline-block; padding:.08em .55em; border-radius:999px; font-size:.78em; font-weight:500; line-height:1.5; vertical-align:.06em; background:color-mix(in srgb,currentColor 10%,transparent); }
+.tasty-badge-success { color:var(--tasty-green); }
+.tasty-badge-warning { color:var(--tasty-amber); }
+.tasty-badge-error { color:var(--tasty-red); }
+.tasty-badge-info { color:var(--tasty-blue); }
+.tasty-badge-neutral { color:var(--tasty-muted); }
+.tasty-bar-chart { display:inline-block; width:4.5em; height:1.5em; margin-inline-start:.35em; vertical-align:-.25em; overflow:visible; color:var(--tasty-chart-bars); }
+@media (prefers-color-scheme:dark) { .tasty-document { --tasty-chart-line:#62d78c; --tasty-chart-bars:#8db7ff; --tasty-red:#ff8585; --tasty-green:#62d78c; --tasty-blue:#80b5ff; --tasty-amber:#efbd67; } }
+[data-theme='light'] .tasty-document, .tasty-document[data-theme='light'] { --tasty-chart-line:#19a854; --tasty-chart-bars:#6c9eed; --tasty-red:#c62828; --tasty-green:#087d36; --tasty-blue:#0866d9; --tasty-amber:#995b00; }
+[data-theme='dark'] .tasty-document, .tasty-document[data-theme='dark'] { --tasty-chart-line:#62d78c; --tasty-chart-bars:#8db7ff; --tasty-red:#ff8585; --tasty-green:#62d78c; --tasty-blue:#80b5ff; --tasty-amber:#efbd67; }
+@media print { .tasty-badge { border:1px solid currentColor; } .tasty-bar-chart { color:inherit; } }
+
+.tasty-bar-chart.tasty-color-red,.tasty-sparkline-chart.tasty-color-red { color:var(--tasty-red); }
+.tasty-bar-chart.tasty-color-green,.tasty-sparkline-chart.tasty-color-green { color:var(--tasty-green); }
+.tasty-bar-chart.tasty-color-blue,.tasty-sparkline-chart.tasty-color-blue { color:var(--tasty-blue); }
+.tasty-bar-chart.tasty-color-amber,.tasty-sparkline-chart.tasty-color-amber { color:var(--tasty-amber); }
+.tasty-bar-chart.tasty-color-muted,.tasty-sparkline-chart.tasty-color-muted { color:var(--tasty-muted); }
+
+.tasty-chart-trigger { display:inline; appearance:none; border:0; padding:0; margin:0; background:none; color:inherit; font:inherit; line-height:inherit; cursor:pointer; }
+.tasty-chart-trigger:focus-visible { outline:2px solid var(--tasty-blue); outline-offset:3px; border-radius:3px; }
+.tasty-chart-trigger:hover svg { filter:brightness(.92); }
+
+.tasty-pie-chart { display:inline-block; width:1.2em; height:1.2em; margin-inline-start:.25em; vertical-align:-.2em; color:var(--tasty-chart-bars); }
+.tasty-pie-chart.tasty-color-red { color:var(--tasty-red); }.tasty-pie-chart.tasty-color-green { color:var(--tasty-green); }.tasty-pie-chart.tasty-color-blue { color:var(--tasty-blue); }.tasty-pie-chart.tasty-color-amber { color:var(--tasty-amber); }.tasty-pie-chart.tasty-color-muted { color:var(--tasty-muted); }
+/* Media remains attached to the sentence. Inline audio follows SoundCite's reading model. */
+.tasty-media-trigger { appearance:none; display:inline-block; font:inherit; border:0; margin:0; min-height:0; vertical-align:baseline; cursor:pointer; text-align:inherit; color:inherit; line-height:inherit; border-radius:.25em; text-decoration:none; background:color-mix(in srgb,currentColor 7%,transparent); padding:0 .18em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.tasty-media-trigger:focus-visible { outline:2px solid Highlight; outline-offset:3px; }
+.tasty-media-trigger:hover { background-color:color-mix(in srgb,currentColor 12%,transparent); }
+.tasty-media-kind { display:inline-block; width:.85em; height:.85em; margin:0 .25em 0 0; vertical-align:-.08em; }
+.tasty-audio-trigger { --tasty-audio-progress:0%; background-image:linear-gradient(to right,color-mix(in srgb,currentColor 17%,transparent) var(--tasty-audio-progress),transparent var(--tasty-audio-progress)); }
+.tasty-audio-trigger[data-playing='true'] { color:var(--tasty-blue,#0866d9); }
+.tasty-media-duration { font-size:.68em; font-variant-numeric:tabular-nums; opacity:.65; margin-inline-start:.45em; white-space:nowrap; }
+.tasty-media-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.tasty-media-error { font-size:.8em; color:var(--tasty-error,#c22b2b); }
+.tasty-visual-trigger { display:inline-flex; align-items:flex-start; gap:0; max-width:100%; text-align:start; }
+.tasty-visual-trigger > .tasty-media-kind { flex-shrink:0; align-self:flex-start; margin-block-start:calc((1lh - .85em) / 2); }
+.tasty-visual-trigger > .tasty-media-source-label { min-width:0; }
+.tasty-visual-trigger[data-thumbnail] { color:#fff; background-size:cover; background-position:center; text-shadow:0 1px 2px #0006; }
+.tasty-media-viewport,.tasty-media-modal { --tasty-safe-top:max(env(safe-area-inset-top,0px),var(--host-inset-top,0px)); --tasty-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--host-inset-bottom,0px)); --tasty-safe-left:max(env(safe-area-inset-left,0px),var(--host-inset-left,0px)); --tasty-safe-right:max(env(safe-area-inset-right,0px),var(--host-inset-right,0px)); }
+.tasty-media-viewport { position:fixed; top:var(--tasty-safe-top); bottom:var(--tasty-safe-bottom); left:var(--tasty-safe-left); right:var(--tasty-safe-right); pointer-events:none; visibility:hidden; }
+.tasty-media-modal { position:fixed; inset:auto; box-sizing:border-box; margin:0; padding:16px; border:1px solid #8883; border-radius:16px; background:Canvas; color:CanvasText; color-scheme:light dark; font:14px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; overflow:auto; z-index:2147483000; }
+/* Avoid full-viewport blur recomposition behind hardware-decoded video. */
+.tasty-media-modal::backdrop { background:rgb(0 0 0 / .82); backdrop-filter:none; transition:background .22s; }
+.tasty-media-modal header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:12px; font-weight:600; }
+.tasty-media-modal .tasty-media-close { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; width:32px; height:32px; padding:0; border:0; border-radius:50%; background:color-mix(in srgb,currentColor 7%,transparent); color:inherit; cursor:pointer; }
+.tasty-media-stage { position:fixed; overflow:hidden; border-radius:8px; background:#111; }
+.tasty-media-stage img,.tasty-media-stage video { position:absolute; display:block; max-width:none; max-height:none; margin:0; }
+.tasty-media-modal p { margin:12px 0 0; font-size:12px; opacity:.75; }
+.tasty-media-modal a { display:inline-block; margin-top:12px; color:inherit; font-size:12px; }
+.tasty-media-modal :focus-visible { outline:2px solid Highlight; outline-offset:3px; }
+.tasty-media-modal[data-presentation='returning'] { padding:0; border:0; border-radius:0; box-shadow:none; overflow:visible; pointer-events:none; background:transparent; }
+.tasty-media-modal[data-presentation='returning'] .tasty-media-chrome { display:none; }
+.tasty-media-chrome { transition:opacity .16s; }
+.tasty-media-modal[data-closing='true'] { background:transparent; border-color:transparent; overflow:visible; pointer-events:none; }
+.tasty-media-modal[data-closing='true'] .tasty-media-chrome { opacity:0; }
+.tasty-media-modal[data-closing='true']::backdrop { background:transparent; }
+@media (prefers-reduced-motion:reduce) { .tasty-media-chrome,.tasty-media-modal::backdrop { transition:none; } }
+@media print { .tasty-media-modal,.tasty-media-viewport { display:none; } }
+
+.tasty-media-caption-scroll { overflow:auto; overscroll-behavior:contain; }
+
+.tasty-media-shade { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; }
+/* The retained presentation owns geometry; host-wide `transition: all` must
+   not interpolate the destination underneath its own Web Animations. */
+.tasty-media-modal,.tasty-media-stage,.tasty-media-stage img,.tasty-media-stage video,.tasty-media-shade { transition:none !important; }
+
+.tasty-wikipedia-trigger{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.tasty-wikipedia-trigger>span{font-size:.8em}.tasty-wikipedia-trigger:focus-visible{outline:2px solid #06c;outline-offset:3px}
+.tasty-wikipedia-card{position:fixed;z-index:2147483640;display:flex;width:480px;box-sizing:border-box;background:#fff;color:#202122;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 32px #0002;overflow:auto;font:15px/1.55 system-ui,sans-serif;text-align:left}.tasty-wikipedia-copy{position:relative;flex:1;min-width:0;padding:22px}.tasty-wikipedia-copy p{margin:10px 0 16px;white-space:normal;overflow-wrap:anywhere}.tasty-wikipedia-copy a{color:#36c;font-size:12px}.tasty-wikipedia-copy small{display:block;font-size:10px;color:#72777d;margin-top:8px}.tasty-wikipedia-card>img{width:40%;object-fit:cover;align-self:stretch;min-height:180px;max-height:320px}.tasty-preview-close{position:absolute;top:3px;right:6px;border:0;background:transparent;color:#72777d;cursor:pointer;font-size:20px;width:28px;height:28px}@media(max-width:420px){.tasty-wikipedia-copy{padding:18px}.tasty-wikipedia-card>img{width:32%}}@media print{.tasty-wikipedia-card{display:none}}
+.tasty-wiki-fields{display:grid;gap:10px;min-width:0;margin:12px 0}.tasty-wiki-fields label{display:grid;gap:6px;font-size:13px}.tasty-wiki-fields input,.tasty-wiki-fields textarea{box-sizing:border-box;width:100%;min-width:0;font:inherit;border:1px solid #ddd;border-radius:7px;padding:9px;background:#fff;color:#222}.tasty-wiki-fields>button{justify-self:start;font:inherit;font-size:13px;border:1px solid #ddd;border-radius:7px;padding:7px 12px;background:#fff;color:#222;cursor:pointer}.tasty-wiki-fields>button:disabled{opacity:.5}.tasty-wiki-fields .tasty-wiki-help{font-size:12px;color:#777;margin:0}.tasty-wiki-error{font-size:13px;color:#b42318}.tasty-wiki-draft{display:flex;border:1px solid #eee;border-radius:10px;overflow:hidden;font-size:13px;max-height:260px}.tasty-wiki-draft>div{flex:1;min-width:0;padding:16px;overflow:auto}.tasty-wiki-draft p{margin:8px 0;line-height:1.6;white-space:pre-line}.tasty-wiki-draft>img{width:34%;object-fit:cover}.tasty-wiki-fields details{font-size:12px}.tasty-wiki-fields details>label{margin-top:10px}
+.tasty-wikipedia-copy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}.tasty-wikipedia-copy strong{display:block;padding-right:8px;overflow-wrap:anywhere}.tasty-wikipedia-card>img{max-height:360px}.tasty-wikipedia-copy small{overflow-wrap:anywhere}
+
+.tasty-media-modal[data-presentation='returning']{pointer-events:auto;cursor:pointer}
+
+/* Library controls: press feedback never changes text geometry. */
+.tasty-document button{touch-action:manipulation}.tasty-document button:active:not(:disabled){filter:brightness(.88)}
+.tasty-media-modal[data-presentation='modal']{box-shadow:0 24px 80px #0003;border-color:#8882;border-radius:20px}.tasty-media-modal[data-presentation='modal'][data-closing='true']{pointer-events:auto}.tasty-media-stage,.tasty-media-stage img,.tasty-media-stage video{transition:none!important}.tasty-media-modal[data-moving='true'] .tasty-media-stage,.tasty-media-modal[data-moving='true'] .tasty-media-stage :is(img,video){will-change:transform}.tasty-media-close:active,.tasty-preview-close:active{background:#8883}.tasty-wikipedia-card{background:rgba(255,255,255,.97);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0002;border-color:#00000012;border-radius:14px;font-optical-sizing:auto}.tasty-wikipedia-copy small{color:#62666c}
+@media(pointer:coarse){.tasty-media-modal .tasty-media-close,.tasty-preview-close{min-width:44px;min-height:44px}.tasty-wikipedia-copy strong{padding-right:24px}}
+@media(prefers-reduced-transparency:reduce){.tasty-wikipedia-card{background:#fff;backdrop-filter:none}.tasty-media-modal::backdrop{backdrop-filter:none}}
+@media(prefers-contrast:more){.tasty-wikipedia-card{background:#fff;backdrop-filter:none;border-color:#555}.tasty-media-modal{border-color:currentColor}.tasty-wikipedia-copy small{color:#333}}
+
+.tasty-media-modal[data-presentation='returning'] :is(.tasty-media-slot,.tasty-media-stage,img,video){padding:0;border:0;box-shadow:none;background:transparent}
+
+/* Media travels above prose; only its retained source label stays in front. */
+.tasty-media-reading-root{isolation:isolate}
+.tasty-visual-trigger[data-media-raised='true']{position:relative;z-index:2147483001}
+
+.tasty-media-modal[data-presentation='returning'][data-closing='true']{pointer-events:none}
+.tasty-media-modal[data-presentation='returning'][data-closing='true'] .tasty-media-stage{pointer-events:auto}
+.tasty-visual-trigger:active{transform:none!important}
+
+/* Hand the source background to the moving media until it returns home. */
+.tasty-visual-trigger[data-thumbnail][data-media-raised='true']{
+  background-image:none!important;
+  background-color:transparent!important;
+  color:color-mix(in srgb,#fff var(--tasty-source-white,100%),var(--tasty-source-ink));
+  text-shadow:none;
+  transition:none!important;
+}
+
+/* A modal is the media itself, with an independent close control. */
+.tasty-media-modal[data-presentation='modal']{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+.tasty-media-modal[data-presentation='modal'] .tasty-media-stage{border-radius:0;background:transparent}
+.tasty-media-modal[data-presentation='modal'] header{position:absolute;right:8px;top:8px;margin:0;z-index:2}
+.tasty-media-modal[data-presentation='modal'] .tasty-media-close{background:#222b;color:white;box-shadow:0 1px 4px #0003}
+.tasty-media-load-error{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:white;background:#222}
+
+.tasty-media-overlay-title{position:fixed;z-index:1;padding:0;margin:0;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none;transition:none!important;overflow:visible}
+
+.tasty-media-below-caption {
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  max-height:var(--tasty-caption-space,120px);
+  box-sizing:border-box;
+  overflow:auto;
+  padding:14px 0;
+  color:rgb(255 255 255 / .88);
+  text-shadow:0 1px 2px #0008;
+  opacity:0;
+  transform:translateY(6px);
+  pointer-events:none;
+  transition:opacity 140ms ease-out,transform 180ms ease-out;
+}
+.tasty-media-below-caption[data-visible='true'] {
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+  transition:opacity 240ms ease-out 40ms,transform 320ms cubic-bezier(.22,1,.36,1) 40ms;
+}
+.tasty-media-modal .tasty-media-below-caption p {
+  margin:0;
+  max-width:72ch;
+  font-size:13px;
+  line-height:1.6;
+  opacity:1;
+}
+.tasty-media-modal[data-moving='true'] .tasty-media-below-caption,
+.tasty-media-modal[data-closing='true'] .tasty-media-below-caption {
+  opacity:0;
+  transform:translateY(6px);
+  pointer-events:none;
+  transition:opacity 120ms ease-out,transform 160ms ease-out;
+}
+@media(prefers-reduced-motion:reduce) {
+  .tasty-media-overlay-title,
+  .tasty-media-modal .tasty-media-below-caption {
+    transition:none;
+    transform:none;
+  }
+}
+
+.tasty-media-source-label,.tasty-media-retained-title{display:inline-block;line-height:inherit;vertical-align:baseline}
+
+/* Keep a text baseline when the retained title travels out of its slot.
+   An empty inline-block otherwise uses its bottom edge as the baseline. */
+.tasty-media-source-label::before{content:'\200b'}
+
+/* Chart inspection: plot first, evidence on request. */
+
+/* Source-adapted microcharts: compact marks, lightweight point inspection. */
+.tasty-microchart{display:inline;position:relative}
+.tasty-sparkline-chart{width:3.6em;height:1em;vertical-align:-.08em}
+.tasty-bar-chart{width:3.6em;height:1em;margin-inline-start:.25em;vertical-align:-.08em}
+.tasty-chart-trigger:hover svg{filter:none}
+.tasty-chart-trigger:active{transform:none!important}
+.tasty-chart-tooltip{position:fixed;z-index:2147483646;box-sizing:border-box;max-width:224px;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#242426;color:#fff;box-shadow:0 4px 16px #0002;font:12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;overflow-wrap:anywhere}
+.tasty-pie-chart{width:1em;height:1em;vertical-align:-.08em}
+@media print{.tasty-chart-tooltip{display:none}}
+.tasty-chart-trigger[role="group"] { display:inline; cursor:crosshair; border:0; padding:0; background:none; }
+.tasty-chart-trigger[role="group"]:focus-visible { outline:2px solid #007aff; outline-offset:3px; border-radius:3px; }
+.tasty-chart-tooltip { white-space:pre-line; }
+.tasty-idiom { overflow:visible; }
+/* Definitions float beside their anchor; the print equivalent remains in the document. */
+.tasty-term-definition { display:none; }
+.tasty-term-button { text-decoration:underline dotted; text-underline-offset:.22em; text-decoration-color:color-mix(in srgb,currentColor 40%,transparent); border:0; border-radius:3px; }
+.tasty-term-button:hover,.tasty-term-button[aria-expanded="true"] { color:var(--tasty-accent,#007aff); text-decoration-style:solid; }
+.tasty-term-popover { position:fixed; z-index:2147483646; box-sizing:border-box; width:max-content; max-width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; padding:14px 16px 16px; border:1px solid #00000012; border-radius:14px; background:#fff; color:#1d1d1f; box-shadow:0 8px 32px #00000016,0 2px 6px #00000008; font:14px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }
+.tasty-term-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:6px; }
+.tasty-term-heading strong { font-weight:600; }
+.tasty-term-heading button { display:grid; place-items:center; width:24px; height:24px; flex:none; padding:0; margin:-2px -4px 0 0; border:0; border-radius:50%; background:#f5f5f7; color:#666; font:18px/1 system-ui; cursor:pointer; }
+.tasty-term-heading button:focus-visible { outline:2px solid #007aff; outline-offset:2px; }
+.tasty-term-popover p { margin:0; color:#606067; }
+@media(prefers-color-scheme:dark) { .tasty-term-popover { background:#262628; color:#f5f5f7; border-color:#ffffff20; } .tasty-term-popover p { color:#c7c7cc; } .tasty-term-heading button { background:#ffffff12; color:#ccc; } }
+@media print { .tasty-term-popover { display:none; } .tasty-term-definition { display:inline; } }
+.tasty-term-button { transform:none!important; }
+.tasty-term-heading button { min-height:0; box-sizing:border-box; }
+.tasty-bar-viewport { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:-.08em; line-height:0; margin-inline-start:.25em; scrollbar-width:none; }
+.tasty-bar-viewport::-webkit-scrollbar { display:none; }
+.tasty-fixed-bars { max-width:none; margin:0; vertical-align:0; }
+
+/* One horizontal range language: progress, target and distribution. */
+.tasty-range-chart.tasty-range-chart { display:inline-block; width:3.6em; height:1em; margin-inline-start:.25em; vertical-align:-.08em; overflow:visible; }
+
+.tasty-meter .tasty-range-chart { color:var(--tasty-blue); }
+
+/* Inline charts share a cap-sized canvas centered on the text's x-height.
+   Keep the canvas within the font em so it does not enlarge normal line boxes. */
+.tasty-document {
+  --tasty-chart-height:.9em;
+  --tasty-chart-width:3.6em;
+  --tasty-chart-gap:.25em;
+}
+.tasty-sparkline-chart.tasty-sparkline-chart,
+.tasty-bar-chart.tasty-bar-chart,
+.tasty-pie-chart.tasty-pie-chart,
+.tasty-range-chart.tasty-range-chart {
+  display:inline-block;
+  height:var(--tasty-chart-height,.9em);
+  margin-inline-start:var(--tasty-chart-gap,.25em);
+  vertical-align:middle;
+}
+.tasty-sparkline-chart,.tasty-range-chart.tasty-range-chart { width:var(--tasty-chart-width,3.6em); }
+.tasty-pie-chart.tasty-pie-chart { width:var(--tasty-chart-height,.9em); }
+.tasty-bar-viewport { vertical-align:middle; margin-inline-start:var(--tasty-chart-gap,.25em); }
+.tasty-bar-chart.tasty-fixed-bars { display:block; margin:0; vertical-align:baseline; }
+
+.tasty-chart-tooltip-label { display:block; margin-bottom:4px; font-weight:600; }
+.tasty-chart-tooltip-row { display:flex; align-items:center; gap:6px; }
+.tasty-chart-tooltip-swatch { flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; color:var(--tasty-swatch-default); }
+.tasty-chart-tooltip-swatch.tasty-color-blue { color:var(--tasty-blue); }
+.tasty-chart-tooltip-swatch.tasty-color-amber { color:var(--tasty-amber); }
+.tasty-chart-tooltip-swatch.tasty-color-green { color:var(--tasty-green); }
+.tasty-chart-tooltip-swatch.tasty-color-red { color:var(--tasty-red); }
+.tasty-chart-tooltip-swatch.tasty-color-muted { color:var(--tasty-muted); }
+
+/* Sources and definitions share one quiet inline reference treatment. */
+.tasty-document .tasty-reference {
+ display:inline; padding:0; margin:0; border:0; border-radius:3px;
+ font:inherit; line-height:inherit; color:inherit; background:transparent;
+ text-decoration:underline; text-decoration-thickness:1px;
+ text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);
+ text-underline-offset:.2em; cursor:pointer;
+ box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+.tasty-document .tasty-reference:hover,.tasty-document .tasty-reference[aria-expanded="true"] {
+ color:var(--tasty-blue); text-decoration-color:currentColor;
+}
+.tasty-document .tasty-reference:focus-visible { outline:2px solid var(--tasty-blue); outline-offset:3px; }
+.tasty-reference .tasty-reference-icon { display:inline-block; width:.8em; height:.8em; margin-inline-end:.2em; vertical-align:-.08em; flex:none; }
+
+/* Explicit Pretext breaks preserve the DOM identity of interactive inline boxes. */
+.tasty-rich-laid-out { overflow-wrap:normal; }
+.tasty-rich-laid-out [data-rich-text] { white-space:pre; }
+.tasty-rich-atom { display:inline-block; white-space:nowrap; vertical-align:baseline; }
+.tasty-layout-gap { display:inline-block; white-space:pre; }
+.tasty-rich-paragraph:not(.tasty-rich-laid-out) .tasty-rich-atom { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.tasty-document .tasty-reference { min-height:0; height:auto; }
+
+.tasty-link-card .tasty-link-url { overflow-wrap:anywhere; font-size:12px; opacity:.7; }
+
+/* Display typography: flow-based runs keep advance widths separate from ink. */
+.tasty-type-composition{line-height:1;font-kerning:normal;isolation:isolate}
+.tasty-type-line{display:block;position:relative;line-height:1;white-space:nowrap}
+.tasty-type-track{display:inline-flex;width:max-content;align-items:center;vertical-align:top;line-height:1;white-space:pre;transform-origin:left top}
+.tasty-type-line[data-fit]{height:var(--tasty-type-height,1em)}
+.tasty-type-line[data-fit]>.tasty-type-track{font-size:100px;transform:scale(var(--tasty-type-scale,1))}
+.tasty-type-run{display:inline-flex;flex:none;align-items:center;justify-content:center;position:relative;min-height:1em;line-height:1}
+.tasty-type-ink{display:inline-block;flex:none;line-height:1;transform-origin:center;white-space:pre}
+.tasty-type-slot{display:inline-flex;flex:none;align-items:center;justify-content:center;position:relative;overflow:hidden;vertical-align:middle}
+.tasty-type-slot>img,.tasty-type-slot>video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Independent inline effects; ArtText is only an optional layout template. */
+.tasty-mixed-letter{font-weight:400}
+.tasty-sticker{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.12em;line-height:1}
+.tasty-sticker>svg,.tasty-sticker>img{display:block;width:100%;height:100%;object-fit:contain}
+.tasty-art-text{container-type:inline-size;background:#000;color:#fff;padding:4%;min-height:100px}
+.tasty-art-text-content{font-family:'Tasty Bebas Neue',sans-serif;font-weight:400;font-size:clamp(16px,10cqi,160px);line-height:1.05;letter-spacing:-.045em;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* A book-frontispiece layout; all artwork styling stays in ArtText. */
+.tasty-art-text[data-template='literary']{background:#f3eddf;color:#233a43;padding:12% 7%;border:1px solid #233a4318}
+.tasty-art-text[data-template='literary'] .tasty-art-text-content{font-family:'Tasty Spectral',Georgia,serif;font-weight:400;font-size:clamp(16px,7cqi,100px);line-height:1.5;letter-spacing:-.025em;white-space:normal}
+.tasty-art-text[data-template='literary'] .tasty-art-text-content>span:not(.tasty-sticker){display:block}
+.tasty-art-text[data-template='literary'] .tasty-art-text-content>em{display:block;font-size:2.05em;line-height:1.05;font-weight:400;margin:.08em 0 .16em;color:#a14d38}
+.tasty-art-text[data-template='literary'] .tasty-art-text-content>small{display:block;font:500 clamp(8px,2cqi,22px)/1.5 system-ui,sans-serif;letter-spacing:.16em;margin-bottom:3em}
+.tasty-art-text[data-template='literary'] .tasty-art-text-content>small:last-child{margin:1.3em 0 0}
+.tasty-art-text[data-template='literary'] .tasty-mixed-letter{font-style:normal;font-size:1.55em;line-height:1}
+.tasty-art-text[data-template='literary'] .tasty-sticker{color:inherit}
+
+/* Inline stock quote with a folded return history. */
+.tasty-stock {
+ --tasty-stock-up:#237c65; --tasty-stock-down:#b44b46;
+ display:inline-flex; align-items:center; gap:.35em; flex-wrap:wrap;
+ max-width:100%; vertical-align:baseline; font-variant-numeric:tabular-nums;
+}
+.tasty-stock-symbol {font-weight:600}
+.tasty-stock-chart {display:inline-block;width:5em;height:1.2em;border-radius:2px;cursor:crosshair}
+.tasty-stock-chart svg {display:block;width:100%;height:100%}
+.tasty-stock-chart:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.tasty-stock-change[data-direction="up"] {color:var(--tasty-stock-up)}
+.tasty-stock-change[data-direction="down"] {color:var(--tasty-stock-down)}
+.tasty-stock-observation {display:inline-flex;flex-direction:column;vertical-align:middle;max-width:100%;gap:.15em}
+.tasty-stock-quote {display:inline-flex;gap:.4em;white-space:nowrap}
+.tasty-stock-asof {font-size:.7em;color:var(--tasty-muted, #666);line-height:1.4}
+
+/* Compact sparkline inspection: the observation is primary, its label secondary. */
+.tasty-sparkline-detail { display:flex; align-items:baseline; gap:14px; }
+.tasty-sparkline-detail > span { color:#c8c8cc; font-size:11px; }
+.tasty-sparkline-detail strong { font-size:13px; font-weight:600; white-space:nowrap; }
+.tasty-sparkline-detail small { margin-inline-start:4px; color:#c8c8cc; font-size:11px; font-weight:400; }
+
+.tasty-stock-chart > .tasty-microchart, .tasty-stock-chart .tasty-chart-trigger {display:block;width:100%;height:100%}
+.tasty-stock-chart .tasty-chart-trigger:is(:hover,:focus-visible) {background:color-mix(in srgb,currentColor 7%,transparent);border-radius:3px}
+
+.tasty-stock-detail {display:flex;flex-direction:column;gap:5px;overflow-wrap:normal}
+.tasty-stock-detail > span {color:#c8c8cc;font-size:11px}
+.tasty-stock-detail strong {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;font-weight:600}
+.tasty-stock-detail strong > span {white-space:nowrap}
+
+/* Keep the preview on the same moving surface until a video frame is available. */
+.tasty-video-preview {
+  position:absolute;
+  background-size:cover;
+  background-position:center;
+  pointer-events:none;
+  opacity:1;
+  transition:opacity 320ms cubic-bezier(.22,1,.36,1);
+}
+.tasty-video-preview[data-revealed='true'] { opacity:0; }
+@media(prefers-reduced-motion:reduce) {
+  .tasty-video-preview { transition:none; }
+}
+
+.tasty-slider { margin-block:1em; }
+.tasty-slider-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px; font-size:.85em; }
+.tasty-slider-heading label { font-weight:500; }
+.tasty-slider-heading output { color:var(--tasty-muted,#666); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tasty-slider input[type='range'] { display:block; width:100%; margin:12px 0 18px; accent-color:var(--tasty-accent,#171717); cursor:pointer; }
+.tasty-slider input[type='range']:focus-visible { outline:2px solid var(--tasty-accent,#171717); outline-offset:5px; border-radius:4px; }
+.tasty-slider-content > p { margin:0; }
+.tasty-slider-content small { font-size:.8em; color:var(--tasty-muted,#666); }

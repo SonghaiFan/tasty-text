@@ -1,0 +1,263 @@
+{
+  "collection": "https://www.awwwards.com/awwwards/collections/free-fonts/",
+  "reviewed": "2026-11-23",
+  "fonts": [
+    {
+      "id": "geist",
+      "label": "Geist Sans",
+      "category": "sans",
+      "source": "https://github.com/vercel/geist-font/tree/ef2597cfc42f4797676df105517ccc0a1cfa6569",
+      "collection": "https://www.awwwards.com/inspiration/geist-by-vercel",
+      "license": "OFL-1.1",
+      "licenseFile": "Geist-LICENSE.txt",
+      "faces": [
+        {
+          "file": "Geist-Variable.woff2",
+          "weight": "100 900",
+          "style": "normal",
+          "sha256": "2ffebe993e969069a9789d15164b7715d42491b5835516c5e3b935d5f81b05f1"
+        }
+      ]
+    },
+    {
+      "id": "geist-mono",
+      "label": "Geist Mono",
+      "category": "mono",
+      "source": "https://github.com/vercel/geist-font/tree/ef2597cfc42f4797676df105517ccc0a1cfa6569",
+      "collection": "https://www.awwwards.com/inspiration/geist-by-vercel",
+      "license": "OFL-1.1",
+      "licenseFile": "geist-mono-LICENSE.txt",
+      "faces": [
+        {
+          "file": "GeistMono-Variable.woff2",
+          "weight": "100 900",
+          "style": "normal",
+          "sha256": "afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101"
+        }
+      ]
+    },
+    {
+      "id": "bebas-neue",
+      "label": "Bebas Neue",
+      "category": "condensed",
+      "source": "https://github.com/google/fonts/tree/5bd87dfc525c8a0d1d8529d3684716e00c3fc59a/ofl/bebasneue",
+      "collection": "https://www.awwwards.com/inspiration/bebas-neue",
+      "license": "OFL-1.1",
+      "licenseFile": "bebas-neue-LICENSE.txt",
+      "faces": [
+        {
+          "file": "BebasNeue-Regular.ttf",
+          "weight": "400",
+          "style": "normal",
+          "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+        }
+      ]
+    },
+    {
+      "id": "grand-hotel",
+      "label": "Grand Hotel",
+      "category": "handwritten",
+      "source": "https://github.com/google/fonts/tree/5bd87dfc525c8a0d1d8529d3684716e00c3fc59a/ofl/grandhotel",
+      "collection": "https://www.awwwards.com/inspiration/grandhotel",
+      "license": "OFL-1.1",
+      "licenseFile": "grand-hotel-LICENSE.txt",
+      "faces": [
+        {
+          "file": "GrandHotel-Regular.ttf",
+          "weight": "400",
+          "style": "normal",
+          "sha256": "ec7ae65d49c936cb5ed32534ab74dbd40c56733de5145ac3aae9da362e02b50f"
+        }
+      ]
+    },
+    {
+      "id": "spectral",
+      "label": "Spectral",
+      "category": "serif",
+      "source": "https://github.com/google/fonts/tree/5bd87dfc525c8a0d1d8529d3684716e00c3fc59a/ofl/spectral",
+      "collection": "https://www.awwwards.com/inspiration/spectral-7-weights",
+      "license": "OFL-1.1",
+      "licenseFile": "spectral-LICENSE.txt",
+      "faces": [
+        {
+          "file": "Spectral-Bold.ttf",
+          "weight": "700",
+          "style": "normal",
+          "sha256": "70ddb1ec6ae3b0b8d0c79231f670de786978f19baeba2130757526e407aebf9b"
+        },
+        {
+          "file": "Spectral-BoldItalic.ttf",
+          "weight": "700",
+          "style": "italic",
+          "sha256": "709fa4f2da9be216fd52125db2d6caa4f90150f48de1a453c9ecf91117ab49b6"
+        },
+        {
+          "file": "Spectral-ExtraBold.ttf",
+          "weight": "800",
+          "style": "normal",
+          "sha256": "af3f8513db8d047ebecb1682b5e04dfc12ec7e6b51b71654d4d348f12a5e6b5a"
+        },
+        {
+          "file": "Spectral-ExtraBoldItalic.ttf",
+          "weight": "800",
+          "style": "italic",
+          "sha256": "680ba360e376759b54f33154a89e3c75842d4cf8faa498a717c3e1a65a93305a"
+        },
+        {
+          "file": "Spectral-ExtraLight.ttf",
+          "weight": "200",
+          "style": "normal",
+          "sha256": "5d852db897fd7ad5ce640a6e88f1cd70eac75777c541d02d86749af8d4797ff1"
+        },
+        {
+          "file": "Spectral-ExtraLightItalic.ttf",
+          "weight": "200",
+          "style": "italic",
+          "sha256": "492e823b5d8d67d2f18fe06938d84e8decee24b1790d4c6ebdade3cbd1b83b44"
+        },
+        {
+          "file": "Spectral-Italic.ttf",
+          "weight": "400",
+          "style": "italic",
+          "sha256": "7ec97244259db4008c4b1224c7914e5371c797c0044af9d85c2d761ba0e5f787"
+        },
+        {
+          "file": "Spectral-Light.ttf",
+          "weight": "300",
+          "style": "normal",
+          "sha256": "a2a530303d326473b69ab7863b879e9203ec747e51d5fa7c7b19e0e975e00740"
+        },
+        {
+          "file": "Spectral-LightItalic.ttf",
+          "weight": "300",
+          "style": "italic",
+          "sha256": "4cb424aeb1d6b822e9ce6213789afeabd403c6765fc7339e184c27ae4d6a6b01"
+        },
+        {
+          "file": "Spectral-Medium.ttf",
+          "weight": "500",
+          "style": "normal",
+          "sha256": "f385bc588599c879112272711d4acecc126674009d747a27284f59e93a240e83"
+        },
+        {
+          "file": "Spectral-MediumItalic.ttf",
+          "weight": "500",
+          "style": "italic",
+          "sha256": "82388c41e76d6417ce9947418fa2cda1ed99f24d4ff295b2f05572178127663f"
+        },
+        {
+          "file": "Spectral-Regular.ttf",
+          "weight": "400",
+          "style": "normal",
+          "sha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d"
+        },
+        {
+          "file": "Spectral-SemiBold.ttf",
+          "weight": "600",
+          "style": "normal",
+          "sha256": "5f86915a744832ecf6e4a17ab04bea091b9fa992ef5164ff65ae34c1da2fe94b"
+        },
+        {
+          "file": "Spectral-SemiBoldItalic.ttf",
+          "weight": "600",
+          "style": "italic",
+          "sha256": "46ad3a9f93b98dc2dbdeee265e76eb846c5be912aa8f09f42e3692706c6f563b"
+        }
+      ]
+    },
+    {
+      "id": "allo",
+      "label": "Allo",
+      "category": "rounded",
+      "source": "https://github.com/joshpuckett/allo/releases/tag/v1.0.3",
+      "collection": "https://allo.joshpuckett.me/",
+      "license": "OFL-1.1",
+      "licenseFile": "allo-LICENSE.txt",
+      "faces": [
+        {
+          "file": "AlloVariable.woff2",
+          "weight": "100 900",
+          "style": "normal",
+          "sha256": "482bec1444dabaf1a493b34aa926bb7751ef5edc3e5a9f90a4111c7bb1e0c0ec"
+        },
+        {
+          "file": "Allo-ThinOblique.woff2",
+          "weight": "100",
+          "style": "italic",
+          "sha256": "7a257c53fd4a6090ab4d41b0f600b68e4b08701f99afbc6954580337f8ada3c4"
+        },
+        {
+          "file": "Allo-ExtraLightOblique.woff2",
+          "weight": "200",
+          "style": "italic",
+          "sha256": "4b90f4ee68aaac50424c0a56157e5349db18fceab69224c0463c59eb742ef676"
+        },
+        {
+          "file": "Allo-LightOblique.woff2",
+          "weight": "300",
+          "style": "italic",
+          "sha256": "a52b789c3968c9140f6eb14f0308e2b28c9022192c9c4f6e70bf87fd177973b7"
+        },
+        {
+          "file": "Allo-Oblique.woff2",
+          "weight": "400",
+          "style": "italic",
+          "sha256": "da4f8b24e1b49ac7b92f1ac0736229743e66a3296073a53f8e11e8b4a0eb2f64"
+        },
+        {
+          "file": "Allo-MediumOblique.woff2",
+          "weight": "500",
+          "style": "italic",
+          "sha256": "75f6e55d8e8e08a7816af77587b79703579a4e0109be65653cfefc155eb5f1fb"
+        },
+        {
+          "file": "Allo-SemiBoldOblique.woff2",
+          "weight": "600",
+          "style": "italic",
+          "sha256": "0b2145e27971d773680350d67f4eace15a5ab64395a9f9f3147bf28de27dd191"
+        },
+        {
+          "file": "Allo-BoldOblique.woff2",
+          "weight": "700",
+          "style": "italic",
+          "sha256": "9e082bc4cebc49cf641d5a9f9e58382f54fca5442740a003cc8643096e259399"
+        },
+        {
+          "file": "Allo-ExtraBoldOblique.woff2",
+          "weight": "800",
+          "style": "italic",
+          "sha256": "9f3584b49cc062e5e02dd6e8c8368115be8687f8c9ae7bc412b7cda19a24c5fa"
+        },
+        {
+          "file": "Allo-BlackOblique.woff2",
+          "weight": "900",
+          "style": "italic",
+          "sha256": "c073c8f7aaaccb08ccd4e07c1d1f364d85e0d6a12d96c70b01e2253c869965c9"
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "label": "Inter",
+      "category": "sans",
+      "source": "https://github.com/google/fonts/tree/5bd87dfc525c8a0d1d8529d3684716e00c3fc59a/ofl/inter",
+      "collection": "https://www.awwwards.com/inspiration/inter-typeface-family",
+      "license": "OFL-1.1",
+      "licenseFile": "inter-LICENSE.txt",
+      "faces": [
+        {
+          "file": "Inter-Italic-opsz-wght.ttf",
+          "weight": "100 900",
+          "style": "italic",
+          "sha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6"
+        },
+        {
+          "file": "Inter-opsz-wght.ttf",
+          "weight": "100 900",
+          "style": "normal",
+          "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+        }
+      ]
+    }
+  ]
+}

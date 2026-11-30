@@ -1,0 +1,105 @@
+{
+  "name": "tasty-text",
+  "version": "0.3.0",
+  "description": "Inline React components for standard MDX with Pretext paragraph layout",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "docs",
+    "examples",
+    "THIRD_PARTY_NOTICES.md",
+    "server",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.txt"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./mdx": {
+      "types": "./dist/mdx.d.ts",
+      "import": "./dist/mdx.js"
+    },
+    "./server": {
+      "types": "./server/link-preview.d.mts",
+      "import": "./server/link-preview.mjs"
+    },
+    "./server/stock-price": {
+      "types": "./server/stock-price.d.mts",
+      "import": "./server/stock-price.mjs"
+    },
+    "./mdx-variables": {
+      "types": "./dist/mdx-variables.d.ts",
+      "import": "./dist/mdx-variables.js"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run build:lib && npm run build:demo",
+    "build:lib": "tsc -p tsconfig.lib.json && cp src/tasty/styles.css src/tasty/fonts.css dist/ && rm -rf dist/fonts && mkdir -p dist/fonts && cp src/tasty/fonts/* dist/fonts/",
+    "build:demo": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "ego-browser nodejs < scripts/browser-check.mjs",
+    "prepack": "npm run build:lib",
+    "test:package": "node scripts/package-check.mjs",
+    "build:home": "vite build --mode home",
+    "build:playground": "vite build --mode playground",
+    "generate:icons": "node scripts/generate-lucide-catalog.mjs && node scripts/generate-react-icons.mjs",
+    "generate:fonts": "node scripts/generate-fonts.mjs",
+    "generate:previews": "node scripts/generate-link-previews.mjs",
+    "prebuild:home": "npm run generate:previews",
+    "notices": "node scripts/generate-third-party-licenses.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@chenglou/pretext": "1.0.0",
+    "acorn": "^8.19.0",
+    "ipaddr.js": "^2.5.0",
+    "lucide-react": "1.71.0",
+    "parse5": "^8.1.1",
+    "react-icons": "5.7.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "@mdx-js/rollup": "^3.1.1",
+    "@tiptap/core": "^3.33.1",
+    "@tiptap/extension-placeholder": "^3.33.1",
+    "@tiptap/pm": "^3.33.1",
+    "@tiptap/react": "^3.33.1",
+    "@tiptap/starter-kit": "^3.33.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "fflate": "^0.8.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonghaiFan/tasty-text.git"
+  },
+  "homepage": "https://github.com/SonghaiFan/tasty-text#readme",
+  "license": "MIT"
+}

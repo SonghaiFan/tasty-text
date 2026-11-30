@@ -1,0 +1,43 @@
+{
+  "sources": {
+    "demo": {
+      "kind": "synthetic",
+      "description": "Invented workshop operations for this evaluation; not observed results."
+    }
+  },
+  "data": {
+    "activity": {
+      "kind": "series",
+      "label": "Tool loans",
+      "unit": "loans",
+      "order": "ordinal",
+      "labels": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "values": [
+        20,
+        25,
+        24,
+        22,
+        20
+      ],
+      "domain": [
+        0,
+        30
+      ],
+      "source": "demo"
+    },
+    "completion": {
+      "kind": "scalar",
+      "label": "Completion rate",
+      "value": 0.7,
+      "format": "percent",
+      "precision": 0,
+      "source": "demo"
+    }
+  }
+}

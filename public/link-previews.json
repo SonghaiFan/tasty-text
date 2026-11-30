@@ -1,0 +1,60 @@
+{
+  "https://images.nasa.gov/details/as11-40-5903": {
+    "url": "https://images.nasa.gov/details/as11-40-5903",
+    "title": "NASA Image and Video Library",
+    "description": "NASA Image and Video Library, serving up consolidated imagery and videos in one searchable location. Users can download content in multiple sizes and resolutions and see the metadata associated with images, including EXIF/camera data on many images.",
+    "siteName": "NASA Image and Video Library",
+    "fetchedAt": "2026-11-20T04:41:21.006Z"
+  },
+  "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/": {
+    "url": "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/",
+    "title": "Apollo 11 Mission Overview - NASA",
+    "description": "Apollo 11 launched on July 16, 1969, carrying Neil Armstrong, Michael Collins and Edwin “Buzz” Aldrin for the first crewed lunar landing mission.",
+    "image": "https://www.nasa.gov/wp-content/uploads/2015/04/s69-34875_0.jpg",
+    "imageAlt": "Apollo 11 crew portrait",
+    "siteName": "NASA",
+    "fetchedAt": "2026-11-20T04:41:19.268Z"
+  },
+  "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html": {
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html",
+    "title": "Apollo Lunar Landings (1969 - 1972)",
+    "fetchedAt": "2026-11-20T04:41:21.915Z"
+  },
+  "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html": {
+    "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html",
+    "title": "Apollo 11 Lunar Surface Journal : Mission Overview",
+    "fetchedAt": "2026-11-20T04:41:21.985Z"
+  },
+  "https://www.nasa.gov/historical-sounds/": {
+    "url": "https://www.nasa.gov/historical-sounds/",
+    "title": "Historical Sounds - NASA",
+    "description": "Explore the universe and discover our home planet with NASA through a collection of our sounds from historic spaceflights and current missions. You can hear",
+    "image": "https://www.nasa.gov/wp-content/uploads/2023/10/group-3-23-scott-aboard-gemini-viii-prelaunch-s66-24406.jpg",
+    "imageAlt": "Scott awaits launch inside Gemini VIII.",
+    "siteName": "NASA",
+    "fetchedAt": "2026-11-20T04:41:21.266Z"
+  },
+  "https://www.nasa.gov/specials/apollo50th/videos-download.html": {
+    "url": "https://www.nasa.gov/specials/apollo50th/videos-download.html",
+    "title": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/NASA: Apollo 50th Anniversary",
+    "description": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/From October 2018 through December 2022, NASA will mark the 50th anniversary of the Apollo Program that landed a dozen Americans on the moon between July 1969 and December 1972.",
+    "image": "https://www.nasa.gov/specials/apollo50th/apollo50th.jpg",
+    "siteName": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/NASA",
+    "fetchedAt": "2026-11-20T04:41:21.186Z"
+  },
+  "https://arxiv.org/abs/1602.03837": {
+    "url": "https://arxiv.org/abs/1602.03837",
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "description": "On September 14, 2015 at 09:50:45 UTC the two detectors of the Laser Interferometer Gravitational-Wave Observatory simultaneously observed a transient gravitational-wave signal. The signal sweeps upwards in frequency from 35 to 250 Hz with a peak gravitational-wave strain of $1.0 \\times 10^{-21}$. It matches the waveform predicted by general relativity for the inspiral and merger of a pair of black holes and the ringdown of the resulting single black hole. The signal was observed with a matched-filter signal-to-noise ratio of 24 and a false alarm rate estimated to be less than 1 event per 203 000 years, equivalent to a significance greater than 5.1 σ. The source lies at a luminosity distance of $410^{+160}_{-180}$ Mpc corresponding to a redshift $z = 0.09^{+0.03}_{-0.04}$. In the source frame, the initial black hole masses are $36^{+5}_{-4} M_\\odot$ and $29^{+4}_{-4} M_\\odot$, and the final black hole mass is $62^{+4}_{-4} M_\\odot$, with $3.0^{+0.5}_{-0.5} M_\\odot c^2$ radiated in grav",
+    "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+    "imageAlt": "arXiv logo",
+    "siteName": "arXiv.org",
+    "fetchedAt": "2026-11-20T04:41:29.727Z"
+  },
+  "https://en.wikipedia.org/wiki/Ada_Lovelace": {
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+    "title": "Ada Lovelace - Wikipedia",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "fetchedAt": "2026-11-20T04:41:32.485Z"
+  }
+}

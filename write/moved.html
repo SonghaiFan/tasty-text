@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tasty Text Writer has moved</title>
+<style>body{font:16px/1.7 system-ui;color:#222;background:#fafaf9;max-width:560px;margin:12vh auto;padding:24px}h1{font-size:30px;letter-spacing:-1px}a{color:#06c}button{font:inherit;padding:9px 16px;border:1px solid #ddd;border-radius:9px;background:white;cursor:pointer}small{color:#666}#status{min-height:2em}</style>
+<h1>Write has a new home.<br>Write 已迁往新地址。</h1>
+<p><a href="https://visually-enriched-text-writer.vercel.app/">Open Tasty Text Writer · 打开写作应用 ↗</a></p>
+<p>This site now hosts the introduction and documentation. Drafts stay in the browser where you wrote them. Download your old draft below, then use “Open file” in the new Writer.</p>
+<p>这里现在是项目介绍与文档站。原草稿仍在当前浏览器中。请先下载，再到新 Writer 的“打开文件”中导入。</p>
+<button id="download">Download old draft · 下载原草稿</button><p id="status" role="status"></p>
+<small><a href="../">Introduction · 项目介绍</a> · <a href="../docs/">Documentation · 文档</a></small>
+<script>
+document.querySelector('#download').onclick=async()=>{const status=document.querySelector('#status');try{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('vet-write');r.onupgradeneeded=()=>{r.transaction.abort();reject(Error('No draft found in this browser. 当前浏览器没有原草稿。'));};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{if(!db.objectStoreNames.contains('documents'))throw Error('No draft found. 没有原草稿。');const draft=await new Promise((resolve,reject)=>{const r=db.transaction('documents').objectStore('documents').get('current');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});if(!draft)throw Error('No draft found. 没有原草稿。');const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='previous-draft.vetdoc';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Downloaded. Open this file in the new Writer. 已下载，请在新 Writer 中打开。';}finally{db.close();}}catch(error){status.textContent=String(error.message||error);}};
+</script></html>

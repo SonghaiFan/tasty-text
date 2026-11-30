@@ -1,0 +1,7 @@
+# Source snapshot
+
+Downloaded from https://github.com/gwatts/jquery.sparkline at 657f42892ee384691e2540fae1f04058da4145d5 on 2026-11-12. Original source and distribution files are retained unchanged. LICENSE is extracted from src/header.js.
+
+Tasty Text ports line midpoint regions, bar slot regions, segmented area closure and endpoint/extrema selection into src/tasty/sparkline-adapter.ts. React/SVG rendering and accessible pointer/keyboard interaction live in src/tasty/components/microchart.tsx. We preserve Tasty Text's declared domains, missing observations and zero-baseline bars, instead of upstream autoscaling or coercing values. We do not run jQuery, Canvas/VML, tooltip HTML templates or the upstream build in consumers.
+
+This adaptation covers line/bar, discrete, tristate, bullet and box plots; the existing portion pie retains its own renderer. Additional ports live in src/tasty/components/idioms.tsx and boxSummary in sparkline-adapter.ts. Quartiles follow upstream utils.js, with finite-safe averaging and a single-observation case. Bullet uses the upstream [target, performance, ...descending ranges] contract, with explicit zero-based domains and null handling. Hover/focus details replace chart modals. BarChart now also ports the upstream fixed barWidth/barSpacing layout and colon-separated stacked input, with separate positive/negative accumulators. Composite overlays and the full upstream options API are not included.
